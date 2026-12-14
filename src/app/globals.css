@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Design tokens (NestSorted: deep green, gold, cream) ---------- */
+@theme {
+  --color-green: #22432d;
+  --color-green-2: #2f5a3e;
+  --color-green-soft: #dce6d6;
+  --color-sage: #c9d8c2;
+  --color-gold: #d4a84b;
+  --color-gold-2: #e9c877;
+  --color-gold-soft: #f3e6c4;
+  --color-gold-text: #7f5c12;
+  --color-cream: #faf5ea;
+  --color-cream-2: #f3ecdc;
+  --color-sand: #e7d9c2;
+  --color-ink: #1d2921;
+  --color-muted: #525e56;
+  --color-line: #e8dec8;
+  --color-pin: #b5242b;
+
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+
+  --shadow-soft: 0 18px 40px -18px rgb(34 67 45 / 0.35);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Hero photo collage ---------- */
+@layer components {
+  .collage {
+    position: relative;
+    height: 520px;
+  }
+  .collage-tile {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.5s var(--ease-soft);
+  }
+  .collage-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.18), transparent 45%);
+  }
+  .collage-t1 { left: 4%; top: 30px; width: 44%; height: 300px; transform: rotate(-4deg); }
+  .collage-t2 { right: 4%; top: 0; width: 42%; height: 230px; transform: rotate(3deg); }
+  .collage-t3 { right: 0; top: 250px; width: 46%; height: 250px; transform: rotate(-2deg); }
+  .collage-t4 { left: 12%; top: 350px; width: 36%; height: 160px; transform: rotate(2deg); }
+  .collage:hover .collage-t1 { transform: rotate(-2deg) translateY(-6px); }
+  .collage:hover .collage-t2 { transform: rotate(1deg) translateY(-6px); }
+
+  @media (max-width: 720px) {
+    .collage { height: 360px; }
+    .collage-t1 { height: 230px; }
+    .collage-t2 { height: 180px; }
+    .collage-t3 { top: 200px; height: 180px; }
+    .collage-t4 { top: 270px; height: 110px; }
+  }
+}
+
+/* ---------- Article body typography ---------- */
+@layer components {
+  .article-body {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-ink);
+  }
+  .article-body > * + * { margin-top: 1.25rem; }
+  .article-body h2 {
+    margin-top: 3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--color-green);
+    scroll-margin-top: 110px;
+  }
+  .article-body h3 {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--color-green);
+    scroll-margin-top: 110px;
+  }
+  .article-body h2 + *, .article-body h3 + * { margin-top: 0.75rem; }
+  .article-body a {
+    color: var(--color-green);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .article-body ul, .article-body ol { padding-left: 1.4rem; }
+  .article-body ul { list-style: disc; }
+  .article-body ol { list-style: decimal; }
+  .article-body li + li { margin-top: 0.5rem; }
+  .article-body li::marker { color: var(--color-gold-text); font-weight: 800; }
+  .article-body strong { font-weight: 800; color: var(--color-ink); }
+  .article-body blockquote {
+    border-radius: 20px;
+    background: var(--color-gold-soft);
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────
+   Only above-the-fold intro elements are pre-hidden, and only when the
+   boot script confirmed JavaScript + motion are on (see layout.tsx).
+   GSAP then fades them in. Everything else stays visible until GSAP runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-intro],
+  .js-motion [data-split],
+  .js-motion [data-collage-tile],
+  .js-motion [data-float] {
+    visibility: hidden;
+  }
+}
+.split-word {
+  will-change: transform;
 }

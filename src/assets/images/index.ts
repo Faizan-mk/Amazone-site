@@ -1,0 +1,62 @@
+/**
+ * Central image registry.
+ *
+ * Every photo used on the site lives in this folder and is imported here ONCE.
+ * Components and posts never point at an image file directly — they ask for an
+ * image by its key (for example `images["pantry-jars"]`).
+ *
+ * To replace a photo: overwrite the .jpg with the same name, or add a new file,
+ * import it below, and add it to the `images` object.
+ * Photo sources and licenses are listed in PHOTO-CREDITS.txt.
+ */
+import type { StaticImageData } from "next/image";
+
+import apartmentKitchen from "./apartment-kitchen.jpg";
+import bathroomVanity from "./bathroom-vanity.jpg";
+import cabinetShelves from "./cabinet-shelves.jpg";
+import countertopUtensils from "./countertop-utensils.jpg";
+import cozyLivingRoom from "./cozy-living-room.jpg";
+import drawerOrganizer from "./drawer-organizer.jpg";
+import glassJar from "./glass-jar.jpg";
+import jarWall from "./jar-wall.jpg";
+import kitchenSinkCabinets from "./kitchen-sink-cabinets.jpg";
+import messyDrawer from "./messy-drawer.jpg";
+import pantryJars from "./pantry-jars.jpg";
+import pantryShelves from "./pantry-shelves.jpg";
+import smallKitchen from "./small-kitchen.jpg";
+import spices from "./spices.jpg";
+import towelHooks from "./towel-hooks.jpg";
+import whiteKitchen from "./white-kitchen.jpg";
+
+export const images = {
+  "apartment-kitchen": apartmentKitchen,
+  "bathroom-vanity": bathroomVanity,
+  "cabinet-shelves": cabinetShelves,
+  "countertop-utensils": countertopUtensils,
+  "cozy-living-room": cozyLivingRoom,
+  "drawer-organizer": drawerOrganizer,
+  "glass-jar": glassJar,
+  "jar-wall": jarWall,
+  "kitchen-sink-cabinets": kitchenSinkCabinets,
+  "messy-drawer": messyDrawer,
+  "pantry-jars": pantryJars,
+  "pantry-shelves": pantryShelves,
+  "small-kitchen": smallKitchen,
+  spices,
+  "towel-hooks": towelHooks,
+  "white-kitchen": whiteKitchen,
+} satisfies Record<string, StaticImageData>;
+
+export type ImageKey = keyof typeof images;
+
+export function isImageKey(value: string): value is ImageKey {
+  return value in images;
+}
+
+/** Returns the image for a key, falling back to a default so a typo never breaks a page. */
+export function getImage(key: string): StaticImageData {
+  return isImageKey(key) ? images[key] : images["pantry-shelves"];
+}
+
+/** Default image used for social sharing when a page has no image of its own. */
+export const defaultShareImage = images["pantry-shelves"];

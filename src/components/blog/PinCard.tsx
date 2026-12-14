@@ -1,0 +1,64 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getImage } from "@/assets/images";
+import { ArrowRight } from "@/components/icons/Icons";
+import { CategoryTag } from "@/components/ui/CategoryTag";
+import type { PostMeta } from "@/lib/posts";
+import { absoluteUrl } from "@/lib/site";
+import { SaveToPinterest } from "./SaveToPinterest";
+
+/** Varying photo shapes give the Pinterest-style masonry its rhythm. */
+const ASPECTS = ["aspect-[3/4]", "aspect-square", "aspect-[2/3]", "aspect-[4/5]"];
+const ASPECT_RATIOS = [4 / 3, 1, 3 / 2, 5 / 4];
+
+/** Estimated card height relative to its width, used by the masonry layout. */
+export function pinCardWeight(index: number, showExcerpt = index % 2 === 0): number {
+  return ASPECT_RATIOS[index % ASPECT_RATIOS.length] + 0.42 + (showExcerpt ? 0.3 : 0);
+}
+
+type Props = { post: PostMeta; index?: number; showExcerpt?: boolean };
+
+/**
+ * Pinterest-style card. The whole card is clickable through the title link,
+ * while the Save button stays a separate control next to it (not nested inside the link).
+ */
+export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0 }: Props) {
+  const img = getImage(post.image);
+  const href = `/articles/${post.slug}`;
+
+  return (
+    <article className="group relative mb-5 break-inside-avoid rounded-3xl border border-[#f0e8d7] bg-white p-2.5 pb-4 transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft">
+      <div className={`relative overflow-hidden rounded-[18px] bg-sand ${ASPECTS[index % ASPECTS.length]}`}>
+        <Image
+          src={img}
+          alt={post.imageAlt}
+          fill
+          placeholder="blur"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
+          className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105"
+        />
+        <CategoryTag category={post.category} className="absolute top-2.5 left-2.5" />
+      </div>
+
+      <SaveToPinterest
+        url={absoluteUrl(href)}
+        media={absoluteUrl(img.src)}
+        description={post.title}
+        className="absolute top-5 right-5 z-10 opacity-100 md:-translate-y-1 md:opacity-0 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:group-hover:translate-y-0 md:group-hover:opacity-100"
+      />
+
+      <h3 className="mx-2 mt-3.5 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
+        <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl">
+          {post.title}
+        </Link>
+      </h3>
+      {showExcerpt && <p className="mx-2 mb-3 text-[15px] leading-normal text-muted">{post.excerpt}</p>}
+      <div className="mx-2 flex items-center justify-between text-[13px] font-bold text-muted">
+        <span>{post.readingMinutes} min read</span>
+        <span className="grid size-9 place-items-center rounded-full bg-cream-2 text-green transition-colors group-hover:bg-green group-hover:text-white" aria-hidden="true">
+          <ArrowRight size={16} />
+        </span>
+      </div>
+    </article>
+  );
+}
