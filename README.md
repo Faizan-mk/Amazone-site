@@ -120,7 +120,7 @@ Only use photos you own or that have a license allowing commercial use. **Do not
 
 ## 4. Affiliate links (ProductPick)
 
-Each article has exactly one "Our pick" box, placed after the article's first section:
+Each article has an "Our pick" box placed right after the first intro paragraph, before the first heading:
 
 ```mdx
 <ProductPick

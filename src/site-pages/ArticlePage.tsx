@@ -108,7 +108,7 @@ export function ArticlePage({ post }: { post: Post }) {
 
         <Container narrow>
           <p className="mt-8 rounded-2xl border border-line bg-white px-5 py-4 text-[15px] text-muted">
-            NestSorted shares organizing ideas, not product tests. This post contains an affiliate link.{" "}
+            NestSorted shares organizing ideas, not product tests. Product links in this post are affiliate links.{" "}
             <Link href="/affiliate-disclosure" className="font-bold text-green underline decoration-gold underline-offset-4">
               Read our disclosure
             </Link>
