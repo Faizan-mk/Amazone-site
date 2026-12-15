@@ -120,27 +120,24 @@ Only use photos you own or that have a license allowing commercial use. **Do not
 
 ## 4. Affiliate links (ProductPick)
 
-Posts can show a product suggestion box:
+Each article has exactly one "Our pick" box, placed after the article's first section:
 
 ```mdx
 <ProductPick
-  name="Over-the-door pantry rack"
-  description="What it is and why it helps in a small space."
-  bestFor="Who or what it suits."
-  lookFor="What to check before buying (sizes, materials)."
-  href="#affiliate-link"
+  name="Product name as listed on Amazon"
+  description="Two or three honest sentences about why it fits this article's problem."
+  href="https://www.amazon.com/dp/XXXXXXXXXX/?tag=nestsorted08-20"
 />
 ```
 
-While `href` is `#affiliate-link`, the box shows "Product link coming soon" and no link.
+The box always shows a "Check price on Amazon" button (opens in a new tab, `rel="sponsored nofollow noopener"`) and the line "Paid link. As an Amazon Associate I earn from qualifying purchases." directly below it.
 
-**After your Amazon Associates account is approved:**
-
-1. Replace `#affiliate-link` in each post with your real affiliate URL (search the posts for `#affiliate-link`). The link automatically gets `rel="sponsored nofollow"` and opens in a new tab.
-2. Optionally add `cta="Check price on Amazon"` to change the button text.
-3. Update the wording on the Affiliate Disclosure page (`src/site-pages/AffiliateDisclosurePage.tsx`). It currently says the site is *applying* to the program. Change it to say the site participates.
-
-Rules to keep the site compliant: no Amazon product photos, prices, star ratings or logos, and no claims that you tested a product unless you did. The sentence "As an Amazon Associate I earn from qualifying purchases." is already in the footer of every page and on the disclosure page.
+Amazon compliance rules:
+- Use the affiliate URL exactly as Amazon gives it. Don't shorten, cloak or add parameters.
+- No prices, ratings, review counts, discounts or "best seller" claims.
+- No Amazon product photos or Amazon logo.
+- Never claim a product was tested unless it was.
+- The sentence "As an Amazon Associate I earn from qualifying purchases." stays in the footer of every page and on the Affiliate Disclosure page.
 
 ---
 

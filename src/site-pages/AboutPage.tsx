@@ -80,7 +80,7 @@ export function AboutPage() {
       <section data-reveal className="mt-14 rounded-[32px] bg-gold-soft p-8 sm:p-12">
         <h2 className="font-serif text-3xl leading-tight text-green">About affiliate links</h2>
         <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-ink">
-          In the future, some posts may link to products on Amazon. If you buy through one of those links, NestSorted
+          Some posts link to products on Amazon. If you buy through one of those links, NestSorted
           may earn a small commission at no extra cost to you. {siteConfig.amazonDisclosure}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

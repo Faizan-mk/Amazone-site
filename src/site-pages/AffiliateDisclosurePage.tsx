@@ -7,22 +7,20 @@ import { siteConfig } from "@/lib/site";
 export function AffiliateDisclosurePage() {
   return (
     <Container narrow>
-      <PageHeader eyebrow="Legal" title="Affiliate Disclosure" intro={<p>Last updated: December 14, 2026</p>} />
+      <PageHeader eyebrow="Legal" title="Affiliate Disclosure" intro={<p>Last updated: December 15, 2026</p>} />
 
       <p className="rounded-3xl bg-gold-soft p-6 font-serif text-2xl leading-snug text-green">
         {siteConfig.amazonDisclosure}
       </p>
 
       <LegalSection title="What this means">
-        {/* After Amazon Associates approval, replace this paragraph's first sentence with:
-            "NestSorted is a participant in the Amazon Services LLC Associates Program, ..." */}
         <p>
-          NestSorted is applying to the Amazon Services LLC Associates Program, an affiliate advertising program
+          NestSorted is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program
           designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
-          Right now, no posts contain affiliate links.
+          As an Amazon Associate I earn from qualifying purchases.
         </p>
         <p>
-          Once approved, some posts may contain links to products. If you click one of those links and make a purchase, we may earn a
+          Some links on this site are affiliate links. If you click one of those links and make a purchase, we may earn a
           small commission. <strong>It never costs you anything extra</strong> — the price you pay is the same.
         </p>
       </LegalSection>
@@ -38,8 +36,8 @@ export function AffiliateDisclosurePage() {
 
       <LegalSection title="How to spot affiliate links">
         <p>
-          Product suggestions appear in clearly labeled &quot;Product idea&quot; boxes inside articles. Any link in
-          those boxes may be an affiliate link. Articles also include a short note near the top linking back to this
+          Product suggestions appear in clearly labeled &quot;Our pick&quot; boxes inside articles. The &quot;Check
+          price on Amazon&quot; links in those boxes are affiliate links, and each box is marked &quot;Paid link&quot;. Articles also include a short note near the top linking back to this
           page.
         </p>
       </LegalSection>

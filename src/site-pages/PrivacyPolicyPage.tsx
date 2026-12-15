@@ -4,7 +4,7 @@ import { LegalSection } from "@/components/ui/LegalSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { siteConfig } from "@/lib/site";
 
-export const PRIVACY_LAST_UPDATED = "December 14, 2026";
+export const PRIVACY_LAST_UPDATED = "December 15, 2026";
 
 export function PrivacyPolicyPage() {
   return (
@@ -14,7 +14,7 @@ export function PrivacyPolicyPage() {
       <div className="rounded-3xl bg-green-soft p-6 text-[17px] leading-relaxed">
         <strong className="text-green">The short version:</strong> NestSorted is a simple static website. We don&apos;t
         have accounts, forms, comments or newsletters, and we don&apos;t collect your name or email. Third-party sites
-        we link to (like Pinterest and, in the future, Amazon) have their own privacy policies and may use cookies when
+        we link to (like Pinterest and Amazon) have their own privacy policies and may use cookies when
         you visit them.
       </div>
 
@@ -44,7 +44,7 @@ export function PrivacyPolicyPage() {
             <a href="https://policy.pinterest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
           </li>
           <li>
-            <strong>Amazon</strong> — in the future, some posts may link to products on Amazon. If you click one,
+            <strong>Amazon</strong> — some posts link to products on Amazon. If you click one,
             Amazon may set cookies to track the referral and any qualifying purchase, under Amazon&apos;s own{" "}
             <a href="https://www.amazon.com/privacy" target="_blank" rel="noopener noreferrer">privacy notice</a>.
           </li>
@@ -61,7 +61,7 @@ export function PrivacyPolicyPage() {
 
       <LegalSection title="Affiliate links">
         <p>
-          {siteConfig.amazonDisclosure} When affiliate links are added, clicking them may let the retailer know you
+          {siteConfig.amazonDisclosure} Clicking an affiliate link may let the retailer know you
           came from NestSorted. We do not receive your name, address or payment details. See our{" "}
           <Link href="/affiliate-disclosure">Affiliate Disclosure</Link> for details.
         </p>
