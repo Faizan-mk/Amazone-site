@@ -28,6 +28,12 @@ import spices from "./spices.jpg";
 import towelHooks from "./towel-hooks.jpg";
 import whiteKitchen from "./white-kitchen.jpg";
 
+// Your own photos, stored in /public/images (also reachable at /images/<file>.jpg).
+import clearDrawersShelf from "../../../public/images/clear-drawers-shelf.jpg";
+import drawerTrays from "../../../public/images/drawer-trays.jpg";
+import heatedBlanketSofa from "../../../public/images/heated-blanket-sofa.jpg";
+import humidifierNightstand from "../../../public/images/humidifier-nightstand.jpg";
+
 export const images = {
   "apartment-kitchen": apartmentKitchen,
   "bathroom-vanity": bathroomVanity,
@@ -45,6 +51,10 @@ export const images = {
   spices,
   "towel-hooks": towelHooks,
   "white-kitchen": whiteKitchen,
+  "clear-drawers-shelf": clearDrawersShelf,
+  "drawer-trays": drawerTrays,
+  "heated-blanket-sofa": heatedBlanketSofa,
+  "humidifier-nightstand": humidifierNightstand,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -60,3 +70,18 @@ export function getImage(key: string): StaticImageData {
 
 /** Default image used for social sharing when a page has no image of its own. */
 export const defaultShareImage = images["pantry-shelves"];
+
+/**
+ * Focal point for tall photos, so wide crops (like the article hero) keep the subject in frame.
+ * CSS object-position value; photos not listed here are centered.
+ */
+const imagePositions: Partial<Record<ImageKey, string>> = {
+  "clear-drawers-shelf": "50% 62%",
+  "drawer-trays": "50% 75%",
+  "heated-blanket-sofa": "50% 62%",
+  "humidifier-nightstand": "50% 82%",
+};
+
+export function getImagePosition(key: string): string {
+  return isImageKey(key) ? (imagePositions[key] ?? "50% 50%") : "50% 50%";
+}

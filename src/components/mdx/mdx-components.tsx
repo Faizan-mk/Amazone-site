@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { ProductPick } from "@/components/blog/ProductPick";
+import { Photo } from "./Photo";
 import { Tip } from "./Tip";
 
 function slugify(text: unknown): string {
@@ -33,6 +34,7 @@ export const mdxComponents = {
         {children}
       </a>
     ),
+  Photo,
   ProductPick,
   Tip,
 };

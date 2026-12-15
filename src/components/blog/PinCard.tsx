@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getImage } from "@/assets/images";
+import { getImage, getImagePosition } from "@/assets/images";
 import { ArrowRight } from "@/components/icons/Icons";
 import { CategoryTag } from "@/components/ui/CategoryTag";
 import type { PostMeta } from "@/lib/posts";
@@ -36,6 +36,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0 }: Prop
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
           className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105"
+          style={{ objectPosition: getImagePosition(post.image) }}
         />
         <CategoryTag category={post.category} className="absolute top-2.5 left-2.5" />
       </div>

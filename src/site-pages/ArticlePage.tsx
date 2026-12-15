@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getImage } from "@/assets/images";
+import { getImage, getImagePosition } from "@/assets/images";
 import { FaqList } from "@/components/blog/FaqList";
 import { Masonry } from "@/components/blog/Masonry";
 import { PinCard, pinCardWeight } from "@/components/blog/PinCard";
@@ -102,6 +102,7 @@ export function ArticlePage({ post }: { post: Post }) {
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 984px"
               className="object-cover"
+              style={{ objectPosition: getImagePosition(post.image) }}
             />
           </div>
         </Container>
