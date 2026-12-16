@@ -21,3 +21,5 @@ Site owner's own photos (stored in /public/images):
 - humidifier-nightstand.jpg    — humidifier on a bedroom nightstand
 - bamboo-silverware-drawer.jpg — kitchen drawer with a bamboo silverware organizer
 - pantry-glass-jars-shelf.jpg   — glass jars with dry goods on a wooden shelf
+- candle-warmer-lamp.jpg       — candle warmer lamp on a side table
+- space-heater-living-room.jpg — space heater beside a sofa

@@ -30,11 +30,13 @@ import whiteKitchen from "./white-kitchen.jpg";
 
 // Your own photos, stored in /public/images (also reachable at /images/<file>.jpg).
 import bambooSilverwareDrawer from "../../../public/images/bamboo-silverware-drawer.jpg";
+import candleWarmerLamp from "../../../public/images/candle-warmer-lamp.jpg";
 import clearDrawersShelf from "../../../public/images/clear-drawers-shelf.jpg";
 import drawerTrays from "../../../public/images/drawer-trays.jpg";
 import heatedBlanketSofa from "../../../public/images/heated-blanket-sofa.jpg";
 import humidifierNightstand from "../../../public/images/humidifier-nightstand.jpg";
 import pantryGlassJarsShelf from "../../../public/images/pantry-glass-jars-shelf.jpg";
+import spaceHeaterLivingRoom from "../../../public/images/space-heater-living-room.jpg";
 
 export const images = {
   "apartment-kitchen": apartmentKitchen,
@@ -59,6 +61,8 @@ export const images = {
   "humidifier-nightstand": humidifierNightstand,
   "bamboo-silverware-drawer": bambooSilverwareDrawer,
   "pantry-glass-jars-shelf": pantryGlassJarsShelf,
+  "candle-warmer-lamp": candleWarmerLamp,
+  "space-heater-living-room": spaceHeaterLivingRoom,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -86,6 +90,8 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "humidifier-nightstand": "50% 82%",
   "pantry-glass-jars-shelf": "50% 57%",
   "bamboo-silverware-drawer": "50% 55%",
+  "candle-warmer-lamp": "50% 61%",
+  "space-heater-living-room": "50% 72%",
 };
 
 export function getImagePosition(key: string): string {
