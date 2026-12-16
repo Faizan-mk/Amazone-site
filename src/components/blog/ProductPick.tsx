@@ -23,13 +23,19 @@ type Props = {
   description: string;
   /** Full Amazon affiliate URL, used exactly as given. */
   href: string;
+  /** Show the "Paid link" line above the box instead of below it. */
+  disclosureAbove?: boolean;
 };
 
 export const PAID_LINK_DISCLOSURE = "Paid link. As an Amazon Associate I earn from qualifying purchases.";
 
-export function ProductPick({ name, description, href }: Props) {
+export function ProductPick({ name, description, href, disclosureAbove = false }: Props) {
+  const disclosure = (
+    <p className={`px-1 text-xs text-muted ${disclosureAbove ? "mb-2" : "mt-2"}`}>{PAID_LINK_DISCLOSURE}</p>
+  );
   return (
     <div className="not-prose my-8">
+      {disclosureAbove && disclosure}
       <aside className="overflow-hidden rounded-3xl border border-line bg-white" aria-label={`Our pick: ${name}`}>
         <div className="flex flex-col gap-3 p-5 sm:p-6">
           <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-soft px-3 py-1 text-xs font-extrabold tracking-wide text-gold-text uppercase">
@@ -47,7 +53,7 @@ export function ProductPick({ name, description, href }: Props) {
           </a>
         </div>
       </aside>
-      <p className="mt-2 px-1 text-xs text-muted">{PAID_LINK_DISCLOSURE}</p>
+      {!disclosureAbove && disclosure}
     </div>
   );
 }

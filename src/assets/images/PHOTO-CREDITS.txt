@@ -19,3 +19,5 @@ Site owner's own photos (stored in /public/images):
 - drawer-trays.jpg             — drawer sorted with clear organizer trays
 - heated-blanket-sofa.jpg      — throw blanket on a sofa
 - humidifier-nightstand.jpg    — humidifier on a bedroom nightstand
+- bamboo-silverware-drawer.jpg — kitchen drawer with a bamboo silverware organizer
+- pantry-glass-jars-shelf.jpg   — glass jars with dry goods on a wooden shelf
