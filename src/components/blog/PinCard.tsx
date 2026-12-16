@@ -16,15 +16,24 @@ export function pinCardWeight(index: number, showExcerpt = index % 2 === 0): num
   return ASPECT_RATIOS[index % ASPECT_RATIOS.length] + 0.42 + (showExcerpt ? 0.3 : 0);
 }
 
-type Props = { post: PostMeta; index?: number; showExcerpt?: boolean };
+type Props = {
+  post: PostMeta;
+  index?: number;
+  showExcerpt?: boolean;
+  /** 3 under a section H2 (default); 2 when cards sit directly under the page H1. */
+  headingLevel?: 2 | 3;
+  /** Load this card's photo first: use for the first card above the fold. */
+  priority?: boolean;
+};
 
 /**
  * Pinterest-style card. The whole card is clickable through the title link,
  * while the Save button stays a separate control next to it (not nested inside the link).
  */
-export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0 }: Props) {
+export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headingLevel = 3, priority = false }: Props) {
   const img = getImage(post.image);
   const href = `/articles/${post.slug}`;
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <article className="group relative mb-5 break-inside-avoid rounded-3xl border border-[#f0e8d7] bg-white p-2.5 pb-4 transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft">
@@ -33,6 +42,8 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0 }: Prop
           src={img}
           alt={post.imageAlt}
           fill
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
           className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105"
@@ -48,11 +59,11 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0 }: Prop
         className="absolute top-5 right-5 z-10 opacity-100 md:-translate-y-1 md:opacity-0 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:group-hover:translate-y-0 md:group-hover:opacity-100"
       />
 
-      <h3 className="mx-2 mt-3.5 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
+      <Heading className="mx-2 mt-3.5 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl">
           {post.title}
         </Link>
-      </h3>
+      </Heading>
       {showExcerpt && <p className="mx-2 mb-3 text-[15px] leading-normal text-muted">{post.excerpt}</p>}
       <div className="mx-2 flex items-center justify-between text-[13px] font-bold text-muted">
         <span>{post.readingMinutes} min read</span>

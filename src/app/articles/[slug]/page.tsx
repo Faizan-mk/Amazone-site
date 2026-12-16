@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getImage } from "@/assets/images";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { fitsWithSuffix, pageMetadata } from "@/lib/seo";
 import { ArticlePage } from "@/site-pages/ArticlePage";
 
 // Only the posts that exist at build time are valid; anything else is a 404.
@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
   if (!post) return {};
   return pageMetadata({
     title: post.title,
+    // Long titles drop the " | NestSorted" suffix so the keyword-rich part isn't cut off in results.
+    absoluteTitle: !fitsWithSuffix(post.title),
     description: post.description,
     path: `/articles/${post.slug}`,
     image: getImage(post.image),

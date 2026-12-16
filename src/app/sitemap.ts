@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getImage } from "@/assets/images";
 import { getAllPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: p.updated ?? p.date,
     changeFrequency: "monthly",
     priority: 0.8,
+    // Hero photo of each guide, so it can show in Google Images and Pinterest-style results.
+    images: [absoluteUrl(getImage(p.image).src)],
   }));
 
   return [...staticPages, ...postPages];

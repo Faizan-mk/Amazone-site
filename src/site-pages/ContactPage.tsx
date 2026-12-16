@@ -1,9 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import { images } from "@/assets/images";
 import { PinterestIcon } from "@/components/icons/Icons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getAllPostMeta, getFeaturedPosts } from "@/lib/posts";
+import { webPage } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
 const reasons = [
@@ -13,8 +17,24 @@ const reasons = [
 ];
 
 export function ContactPage() {
+  // Featured guides first, topped up with the newest, so the list is never empty.
+  const featured = getFeaturedPosts(3);
+  const guides = [...featured, ...getAllPostMeta().filter((p) => !featured.some((f) => f.slug === p.slug))].slice(0, 3);
+
   return (
     <Container>
+      <JsonLd
+        data={webPage({
+          type: "ContactPage",
+          path: "/contact",
+          name: "Contact NestSorted",
+          description: "Get in touch with NestSorted through Pinterest messages or comments.",
+          crumbs: [
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ],
+        })}
+      />
       <PageHeader
         eyebrow="Contact"
         title="Say hello on Pinterest"
@@ -43,6 +63,7 @@ export function ContactPage() {
               src={images["countertop-utensils"]}
               alt="Tidy kitchen countertop with a utensil holder"
               fill
+              loading="eager"
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 420px"
               className="object-cover"
@@ -58,6 +79,26 @@ export function ContactPage() {
           </div>
         </div>
       </div>
+
+      <section aria-labelledby="answers-heading" className="mt-12">
+        <h2 id="answers-heading" className="font-serif text-3xl leading-tight text-green">
+          Your answer might already be in a guide
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted">
+          Many questions we get are about measuring a cabinet, fitting storage into a rental, or where to start when a
+          drawer is overflowing. These guides cover them step by step:
+        </p>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {guides.map((p) => (
+            <li key={p.slug} className="rounded-3xl border border-line bg-white p-5">
+              <Link href={`/articles/${p.slug}`} className="text-lg font-extrabold text-green hover:underline">
+                {p.title}
+              </Link>
+              <p className="mt-1.5 text-[15px] text-muted">{p.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="mt-10 text-muted">
         Looking for something specific first? <ButtonLink href="/articles" variant="soft" className="ml-2">Search the guides</ButtonLink>

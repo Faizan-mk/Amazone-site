@@ -88,7 +88,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
           items={(isFiltered ? visible.map((post, index) => ({ kind: "post" as const, post, index })) : mixWithTiles(visible)).map(
             (item) =>
               item.kind === "post"
-                ? { key: item.post.slug, weight: pinCardWeight(item.index), node: <PinCard post={item.post} index={item.index} /> }
+                ? { key: item.post.slug, weight: pinCardWeight(item.index), node: <PinCard post={item.post} index={item.index} headingLevel={2} priority={item.index === 0} /> }
                 : { key: item.tile.id, weight: tileWeight(item.tile), node: <PhotoTile tile={item.tile} /> },
           )}
         />

@@ -3,8 +3,12 @@ export const siteConfig = {
   name: "NestSorted",
   url: "https://nestsorted.faizan.click",
   tagline: "Simple kitchen and home organization ideas for small spaces.",
+  /** Kept under ~155 characters so search results show it in full. */
   description:
-    "Simple kitchen and home organization ideas for small spaces. Practical guides with measuring tips for pantries, drawers, under-sink cabinets, bathrooms and renter-friendly storage.",
+    "Practical kitchen and home organization ideas for small spaces, with measuring tips for pantries, drawers, under-sink cabinets, bathrooms and rentals.",
+  /** Square logo for search engines (Organization schema). Generated from src/app/icon.svg. */
+  logo: { path: "/logo.png", width: 512, height: 512 },
+  language: "en-US",
   pinterestUrl: "https://www.pinterest.com/nestsortedhome/",
   pinterestHandle: "@nestsortedhome",
   locale: "en_US",

@@ -13,7 +13,18 @@ type PageSeo = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  /** Skip the " | NestSorted" suffix, e.g. for long article titles that would be cut off in results. */
+  absoluteTitle?: boolean;
 };
+
+/** Search results show roughly 60 characters of a title before cutting it off. */
+const TITLE_LIMIT = 60;
+const TITLE_SUFFIX = ` | ${siteConfig.name}`;
+
+/** Adds the brand suffix only when the whole title still fits in search results. */
+export function fitsWithSuffix(title: string): boolean {
+  return title.length + TITLE_SUFFIX.length <= TITLE_LIMIT;
+}
 
 /** Builds unique title, description, canonical, Open Graph and Twitter tags for a page. */
 export function pageMetadata({
@@ -25,6 +36,7 @@ export function pageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  absoluteTitle = false,
 }: PageSeo): Metadata {
   const url = absoluteUrl(path);
   const ogImage = {
@@ -35,7 +47,7 @@ export function pageMetadata({
   };
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

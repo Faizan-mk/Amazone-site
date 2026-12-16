@@ -3,6 +3,8 @@ import { DM_Serif_Display, Nunito } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteGraph } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -32,6 +34,10 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  publisher: siteConfig.name,
+  // Lets feed readers and AI tools find the RSS feed from any page.
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${siteConfig.name} — latest guides` }] } },
 
   // ───────────────────────────────────────────────────────────────────────────
   // PINTEREST DOMAIN VERIFICATION (p:domain_verify)
@@ -60,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={siteGraph()} />
         <MotionProvider />
         <a
           href="#main"

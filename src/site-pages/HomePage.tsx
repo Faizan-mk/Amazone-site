@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { getAllPostMeta, getFeaturedPosts } from "@/lib/posts";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { webPage } from "@/lib/schema";
+import { siteConfig } from "@/lib/site";
 
 export function HomePage() {
   const posts = getAllPostMeta();
@@ -19,19 +20,12 @@ export function HomePage() {
   return (
     <Container>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: siteConfig.name,
-          url: siteConfig.url,
+        data={webPage({
+          type: "WebPage",
+          path: "/",
+          name: `${siteConfig.name}: Small Kitchen & Home Organization Ideas`,
           description: siteConfig.description,
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${absoluteUrl("/articles")}?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-          },
-          publisher: { "@type": "Organization", name: siteConfig.name, sameAs: [siteConfig.pinterestUrl] },
-        }}
+        })}
       />
 
       <Hero guideCount={posts.length} />

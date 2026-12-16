@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { categoryLabel } from "@/lib/categories";
 import { getRelatedPosts, type Post } from "@/lib/posts";
+import { breadcrumbs, ids } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -22,42 +23,57 @@ export function ArticlePage({ post }: { post: Post }) {
   const imageUrl = absoluteUrl(img.src);
   const related = getRelatedPosts(post.slug, 3);
 
-  const structuredData = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.description,
-      image: [imageUrl],
-      datePublished: post.date,
-      dateModified: post.updated ?? post.date,
-      mainEntityOfPage: url,
-      author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-      publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: "Articles", item: absoluteUrl("/articles") },
-        { "@type": "ListItem", position: 3, name: post.title, item: url },
-      ],
-    },
-    ...(post.faqs.length
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: post.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          },
-        ]
-      : []),
-  ];
+  const wordCount = post.body.split(/\s+/).filter(Boolean).length;
+
+  // BlogPosting + breadcrumb (+ FAQ when the post has one), linked to the sitewide Organization and WebSite.
+  // The author is the NestSorted organization: no individual author is named on the site.
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: {
+          "@type": "ImageObject",
+          url: imageUrl,
+          width: img.width,
+          height: img.height,
+          caption: post.imageAlt,
+        },
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        articleSection: categoryLabel(post.category),
+        wordCount,
+        inLanguage: siteConfig.language,
+        isPartOf: { "@id": ids.website },
+        author: { "@id": ids.organization },
+        publisher: { "@id": ids.organization },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Articles", path: "/articles" },
+        { name: post.title, path: `/articles/${post.slug}` },
+      ]),
+      ...(post.faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: post.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <>
@@ -79,8 +95,8 @@ export function ArticlePage({ post }: { post: Post }) {
           </nav>
 
           <header className="pt-6 pb-8">
-            <h1 data-intro className="font-serif text-[clamp(2.4rem,5.5vw,3.75rem)] leading-[1.05] text-green">{post.title}</h1>
-            <p data-intro className="mt-4 text-[19px] leading-relaxed text-muted">{post.excerpt}</p>
+            <h1 className="font-serif text-[clamp(2.4rem,5.5vw,3.75rem)] leading-[1.05] text-green">{post.title}</h1>
+            <p className="mt-4 text-[19px] leading-relaxed text-muted">{post.excerpt}</p>
             <div data-intro className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-bold text-muted">
               <span className="rounded-full bg-green-soft px-3 py-1 text-green">{categoryLabel(post.category)}</span>
               <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
@@ -93,12 +109,13 @@ export function ArticlePage({ post }: { post: Post }) {
         </Container>
 
         <Container className="max-w-5xl">
-          <div data-intro data-parallax className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-sand shadow-soft">
+          <div data-parallax className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-sand shadow-soft">
             <Image
               src={img}
               alt={post.imageAlt}
               fill
               preload
+              fetchPriority="high"
               placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 984px"
               className="object-cover"

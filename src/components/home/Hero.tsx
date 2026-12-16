@@ -16,7 +16,7 @@ export function Hero({ guideCount }: { guideCount: number }) {
           <HouseIcon size={16} />
           For small kitchens, apartments &amp; tiny homes
         </span>
-        <h1 data-split className="mt-5 mb-5 font-serif text-[clamp(2.75rem,6vw,4.9rem)] leading-none tracking-tight text-green">
+        <h1 className="mt-5 mb-5 font-serif text-[clamp(2.75rem,6vw,4.9rem)] leading-none tracking-tight text-green">
           Small space, <i className="text-gold-text">calm</i> home. One shelf at a time.
         </h1>
         <p data-intro className="mb-7 max-w-[34rem] text-[19px] leading-relaxed text-muted">

@@ -4,6 +4,8 @@ import { CheckIcon } from "@/components/icons/Icons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { webPage } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 
 const beliefs = [
@@ -16,6 +18,19 @@ const beliefs = [
 export function AboutPage() {
   return (
     <Container>
+      <JsonLd
+        data={webPage({
+          type: "AboutPage",
+          path: "/about",
+          name: "About NestSorted",
+          description:
+            "NestSorted is an independent blog with practical kitchen and home organization ideas for small apartments, rentals and tiny kitchens.",
+          crumbs: [
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ],
+        })}
+      />
       <div className="grid grid-cols-1 items-center gap-10 *:min-w-0 lg:grid-cols-[1.1fr_.9fr]">
         <PageHeader
           eyebrow="About NestSorted"
@@ -27,12 +42,13 @@ export function AboutPage() {
             </p>
           }
         />
-        <div data-intro data-parallax className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-sand shadow-soft">
+        <div data-parallax className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-sand shadow-soft">
           <Image
             src={images["pantry-shelves"]}
             alt="Neatly organized pantry shelves"
             fill
             preload
+            fetchPriority="high"
             placeholder="blur"
             sizes="(max-width: 1024px) 100vw, 520px"
             className="object-cover"
