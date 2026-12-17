@@ -32,11 +32,13 @@ import whiteKitchen from "./white-kitchen.jpg";
 import bambooSilverwareDrawer from "../../../public/images/bamboo-silverware-drawer.jpg";
 import candleWarmerLamp from "../../../public/images/candle-warmer-lamp.jpg";
 import curtainFairyLightsWindow from "../../../public/images/curtain-fairy-lights-window.jpg";
+import christmasPillowCoversSofa from "../../../public/images/christmas-pillow-covers-sofa.jpg";
 import clearDrawersShelf from "../../../public/images/clear-drawers-shelf.jpg";
 import drawerTrays from "../../../public/images/drawer-trays.jpg";
 import heatedBlanketSofa from "../../../public/images/heated-blanket-sofa.jpg";
 import humidifierNightstand from "../../../public/images/humidifier-nightstand.jpg";
 import pantryGlassJarsShelf from "../../../public/images/pantry-glass-jars-shelf.jpg";
+import preLitChristmasTree from "../../../public/images/pre-lit-christmas-tree.jpg";
 import spaceHeaterLivingRoom from "../../../public/images/space-heater-living-room.jpg";
 import wearableBlanketHoodie from "../../../public/images/wearable-blanket-hoodie.jpg";
 
@@ -67,6 +69,8 @@ export const images = {
   "space-heater-living-room": spaceHeaterLivingRoom,
   "wearable-blanket-hoodie": wearableBlanketHoodie,
   "curtain-fairy-lights-window": curtainFairyLightsWindow,
+  "pre-lit-christmas-tree": preLitChristmasTree,
+  "christmas-pillow-covers-sofa": christmasPillowCoversSofa,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -98,6 +102,8 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "space-heater-living-room": "50% 72%",
   "wearable-blanket-hoodie": "50% 55%",
   "curtain-fairy-lights-window": "50% 40%",
+  "pre-lit-christmas-tree": "50% 38%",
+  "christmas-pillow-covers-sofa": "50% 50%",
 };
 
 export function getImagePosition(key: string): string {
