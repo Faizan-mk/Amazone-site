@@ -23,3 +23,5 @@ Site owner's own photos (stored in /public/images):
 - pantry-glass-jars-shelf.jpg   — glass jars with dry goods on a wooden shelf
 - candle-warmer-lamp.jpg       — candle warmer lamp on a side table
 - space-heater-living-room.jpg — space heater beside a sofa
+- wearable-blanket-hoodie.jpg  — wearable blanket hoodie on a chair by a Christmas tree
+- curtain-fairy-lights-window.jpg — curtain fairy lights in a window beside a decorated fireplace

@@ -31,12 +31,14 @@ import whiteKitchen from "./white-kitchen.jpg";
 // Your own photos, stored in /public/images (also reachable at /images/<file>.jpg).
 import bambooSilverwareDrawer from "../../../public/images/bamboo-silverware-drawer.jpg";
 import candleWarmerLamp from "../../../public/images/candle-warmer-lamp.jpg";
+import curtainFairyLightsWindow from "../../../public/images/curtain-fairy-lights-window.jpg";
 import clearDrawersShelf from "../../../public/images/clear-drawers-shelf.jpg";
 import drawerTrays from "../../../public/images/drawer-trays.jpg";
 import heatedBlanketSofa from "../../../public/images/heated-blanket-sofa.jpg";
 import humidifierNightstand from "../../../public/images/humidifier-nightstand.jpg";
 import pantryGlassJarsShelf from "../../../public/images/pantry-glass-jars-shelf.jpg";
 import spaceHeaterLivingRoom from "../../../public/images/space-heater-living-room.jpg";
+import wearableBlanketHoodie from "../../../public/images/wearable-blanket-hoodie.jpg";
 
 export const images = {
   "apartment-kitchen": apartmentKitchen,
@@ -63,6 +65,8 @@ export const images = {
   "pantry-glass-jars-shelf": pantryGlassJarsShelf,
   "candle-warmer-lamp": candleWarmerLamp,
   "space-heater-living-room": spaceHeaterLivingRoom,
+  "wearable-blanket-hoodie": wearableBlanketHoodie,
+  "curtain-fairy-lights-window": curtainFairyLightsWindow,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -92,6 +96,8 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "bamboo-silverware-drawer": "50% 55%",
   "candle-warmer-lamp": "50% 61%",
   "space-heater-living-room": "50% 72%",
+  "wearable-blanket-hoodie": "50% 55%",
+  "curtain-fairy-lights-window": "50% 40%",
 };
 
 export function getImagePosition(key: string): string {
