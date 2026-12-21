@@ -59,10 +59,20 @@ export const viewport: Viewport = {
 // the class is removed after 3 seconds and everything shows normally.
 const motionBootScript = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('js-motion');setTimeout(function(){if(!window.__nsMotion)d.classList.remove('js-motion')},3000)}catch(e){}})();`;
 
+// Google tag (container GTM-KQS2WF99). Loaded once here, so it runs on every page. Do not add it to single pages.
+const googleTagSrc = "https://www.googletagmanager.com/gtm.js?id=GTM-KQS2WF99";
+const googleTagScript = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} h-full`} suppressHydrationWarning>
       <head>
+        <script async src={googleTagSrc} />
+        <script dangerouslySetInnerHTML={{ __html: googleTagScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="flex min-h-full flex-col">
