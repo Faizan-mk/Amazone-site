@@ -23,6 +23,8 @@ export type PostMeta = {
   featured: boolean;
   readingMinutes: number;
   faqs: Faq[];
+  /** Optional: slugs to show first under "Keep sorting" instead of the automatic picks. */
+  related?: string[];
 };
 
 export type Post = PostMeta & { body: string };
@@ -58,6 +60,7 @@ function readPostFile(fileName: string): Post {
     featured: Boolean(data.featured),
     readingMinutes: Math.max(1, Math.round(words / 220)),
     faqs: Array.isArray(data.faqs) ? (data.faqs as Faq[]) : [],
+    related: Array.isArray(data.related) ? data.related.map(String) : undefined,
     body: content,
   };
 }
@@ -89,7 +92,7 @@ export function getFeaturedPosts(limit = 3): PostMeta[] {
   return getAllPostMeta().filter((p) => p.featured).slice(0, limit);
 }
 
-/** Same-category posts first, then the newest others. */
+/** Posts listed in the post's own `related` field first, then same-category posts, then the newest others. */
 export function getRelatedPosts(slug: string, limit = 3): PostMeta[] {
   const all = getAllPostMeta();
   const current = all.find((p) => p.slug === slug);
@@ -97,5 +100,7 @@ export function getRelatedPosts(slug: string, limit = 3): PostMeta[] {
   if (!current) return others.slice(0, limit);
   const same = others.filter((p) => p.category === current.category);
   const rest = others.filter((p) => p.category !== current.category);
-  return [...same, ...rest].slice(0, limit);
+  const automatic = [...same, ...rest];
+  const picked = (current.related ?? []).flatMap((s) => others.find((p) => p.slug === s) ?? []);
+  return [...picked, ...automatic.filter((p) => !picked.includes(p))].slice(0, limit);
 }

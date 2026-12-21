@@ -41,6 +41,9 @@ import pantryGlassJarsShelf from "../../../public/images/pantry-glass-jars-shelf
 import preLitChristmasTree from "../../../public/images/pre-lit-christmas-tree.jpg";
 import spaceHeaterLivingRoom from "../../../public/images/space-heater-living-room.jpg";
 import wearableBlanketHoodie from "../../../public/images/wearable-blanket-hoodie.jpg";
+import galaxyStarProjectorBedroom from "../../../public/images/01-galaxy-star-projector-bedroom.jpg";
+import glassElectricKettleKitchen from "../../../public/images/02-glass-electric-kettle-kitchen.jpg";
+import airPurifierBedroom from "../../../public/images/03-air-purifier-bedroom.jpg";
 
 export const images = {
   "apartment-kitchen": apartmentKitchen,
@@ -71,6 +74,9 @@ export const images = {
   "curtain-fairy-lights-window": curtainFairyLightsWindow,
   "pre-lit-christmas-tree": preLitChristmasTree,
   "christmas-pillow-covers-sofa": christmasPillowCoversSofa,
+  "galaxy-star-projector-bedroom": galaxyStarProjectorBedroom,
+  "glass-electric-kettle-kitchen": glassElectricKettleKitchen,
+  "air-purifier-bedroom": airPurifierBedroom,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -104,6 +110,9 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "curtain-fairy-lights-window": "50% 40%",
   "pre-lit-christmas-tree": "50% 38%",
   "christmas-pillow-covers-sofa": "50% 50%",
+  "galaxy-star-projector-bedroom": "50% 58%",
+  "glass-electric-kettle-kitchen": "50% 66%",
+  "air-purifier-bedroom": "50% 64%",
 };
 
 export function getImagePosition(key: string): string {
