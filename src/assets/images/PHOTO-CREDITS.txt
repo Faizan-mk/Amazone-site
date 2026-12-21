@@ -30,3 +30,9 @@ Site owner's own photos (stored in /public/images):
 - 01-galaxy-star-projector-bedroom.jpg — astronaut galaxy star projector in a cozy bedroom
 - 02-glass-electric-kettle-kitchen.jpg — glass electric kettle with steam in a small kitchen
 - 03-air-purifier-bedroom.jpg — white air purifier beside a cozy bed
+- 01-new-year-party-kit.jpg — black and gold New Year party table
+- 02-party-board-game-night.jpg — friends playing a board game
+- 03-karaoke-machine-party.jpg — karaoke speaker with lights and friends singing
+- 04-mini-projector-movie-night.jpg — mini projector movie night with fireworks on screen
+- 05-chocolate-fountain-party.jpg — chocolate fountain with fruit and marshmallows
+- 06-cocktail-shaker-kit-hosting.jpg — cocktail shaker kit and drinks on a bar cart

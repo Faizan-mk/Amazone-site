@@ -44,6 +44,12 @@ import wearableBlanketHoodie from "../../../public/images/wearable-blanket-hoodi
 import galaxyStarProjectorBedroom from "../../../public/images/01-galaxy-star-projector-bedroom.jpg";
 import glassElectricKettleKitchen from "../../../public/images/02-glass-electric-kettle-kitchen.jpg";
 import airPurifierBedroom from "../../../public/images/03-air-purifier-bedroom.jpg";
+import newYearPartyKit from "../../../public/images/01-new-year-party-kit.jpg";
+import partyBoardGameNight from "../../../public/images/02-party-board-game-night.jpg";
+import karaokeMachineParty from "../../../public/images/03-karaoke-machine-party.jpg";
+import miniProjectorMovieNight from "../../../public/images/04-mini-projector-movie-night.jpg";
+import chocolateFountainParty from "../../../public/images/05-chocolate-fountain-party.jpg";
+import cocktailShakerKitHosting from "../../../public/images/06-cocktail-shaker-kit-hosting.jpg";
 
 export const images = {
   "apartment-kitchen": apartmentKitchen,
@@ -77,6 +83,12 @@ export const images = {
   "galaxy-star-projector-bedroom": galaxyStarProjectorBedroom,
   "glass-electric-kettle-kitchen": glassElectricKettleKitchen,
   "air-purifier-bedroom": airPurifierBedroom,
+  "new-year-party-kit": newYearPartyKit,
+  "party-board-game-night": partyBoardGameNight,
+  "karaoke-machine-party": karaokeMachineParty,
+  "mini-projector-movie-night": miniProjectorMovieNight,
+  "chocolate-fountain-party": chocolateFountainParty,
+  "cocktail-shaker-kit-hosting": cocktailShakerKitHosting,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -113,6 +125,12 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "galaxy-star-projector-bedroom": "50% 58%",
   "glass-electric-kettle-kitchen": "50% 66%",
   "air-purifier-bedroom": "50% 64%",
+  "new-year-party-kit": "50% 76%",
+  "party-board-game-night": "50% 40%",
+  "karaoke-machine-party": "50% 47%",
+  "mini-projector-movie-night": "50% 88%",
+  "chocolate-fountain-party": "50% 17%",
+  "cocktail-shaker-kit-hosting": "50% 57%",
 };
 
 export function getImagePosition(key: string): string {
