@@ -8,7 +8,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Main navigation: Home / Articles / About / Contact.
- * PC: wide pill centered in the navbar. Mobile: hamburger icon that
+ * PC/tablet (768px+): wide pill centered in the navbar, no hamburger.
+ * Mobile (<768px): hamburger icon that
  * opens the nav menu, like most sites.
  */
 export function NavLinks() {
@@ -24,7 +25,7 @@ export function NavLinks() {
   return (
     <>
       {/* Mobile: hamburger */}
-      <div className="relative flex w-full justify-end lg:hidden">
+      <div className="relative flex w-full justify-end md:hidden">
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -73,14 +74,14 @@ export function NavLinks() {
       {/* PC: centered wide pill */}
       <nav
         aria-label="Main"
-        className="mx-auto hidden w-full max-w-[620px] items-center justify-between gap-1 overflow-hidden rounded-full bg-green p-2 text-center shadow-soft lg:flex"
+        className="mx-auto hidden w-full max-w-[460px] items-center justify-between gap-1 overflow-hidden rounded-full bg-green p-1.5 text-center shadow-soft md:flex lg:max-w-[620px] lg:p-2"
       >
         {mainNav.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             aria-current={isActive(item.href) ? "page" : undefined}
-            className={`flex-1 rounded-full px-6 py-3 text-center text-base font-bold whitespace-nowrap transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-gold ${
+            className={`flex-1 rounded-full px-3 py-2.5 text-center text-sm lg:px-6 lg:py-3 lg:text-base font-bold whitespace-nowrap transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-gold ${
               isActive(item.href)
                 ? "bg-[#faf6ee] text-[#14532d] hover:bg-[#faf6ee]"
                 : "text-white hover:bg-white/15 hover:text-white"

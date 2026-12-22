@@ -23,15 +23,15 @@ export function Header() {
         ✨ A new Amazon find every single day — today&apos;s pick is live 👇
       </div>
       <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
-        <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-1.5 gap-y-2.5 px-2.5 py-3 min-[400px]:gap-x-2.5 sm:gap-x-4 sm:px-5 sm:py-3.5 lg:flex-nowrap lg:gap-x-5">
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-1.5 gap-y-2.5 px-2.5 py-3 min-[400px]:gap-x-2.5 sm:gap-x-4 sm:px-5 sm:py-3.5 md:flex-nowrap lg:gap-x-5">
           <div className="order-1 shrink-0 pl-1 sm:pl-4">
             <Logo tone="dark" compact />
           </div>
-          <div className="order-3 flex min-w-0 flex-1 justify-end px-1 sm:px-2 lg:order-2 lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[min(620px,52vw)] lg:flex-none lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <div className="order-3 flex min-w-0 flex-1 justify-end px-1 sm:px-2 md:order-2 md:absolute md:top-1/2 md:left-1/2 md:w-[min(460px,50vw)] md:flex-none md:-translate-x-1/2 md:-translate-y-1/2 lg:w-[min(620px,52vw)]">
             <NavLinks />
           </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
-          <div className="order-2 hidden shrink-0 items-center gap-3 lg:order-4 lg:flex">
+          <div className="order-2 ml-auto hidden shrink-0 items-center gap-3 md:order-4 md:flex lg:ml-0">
             <ThemeToggle />
             <Link
               href="/articles"
