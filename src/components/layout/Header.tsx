@@ -24,18 +24,18 @@ export function Header() {
       </div>
       <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
         <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5 lg:flex-nowrap lg:gap-x-5">
-          <div className="pl-2 sm:pl-4">
+          <div className="order-1 pl-2 sm:pl-4">
             <Logo tone="dark" />
           </div>
-          <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+          <div className="order-3 flex w-full justify-center lg:absolute lg:top-1/2 lg:left-1/2 lg:w-auto lg:-translate-x-1/2 lg:-translate-y-1/2">
             <NavLinks />
           </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
-          <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
+          <div className="order-2 ml-auto flex shrink-0 items-center gap-3 lg:order-4 lg:ml-0">
             <ThemeToggle />
             <Link
               href="/articles"
-              className="hidden min-h-12 shrink-0 items-center rounded-full bg-green px-6 font-extrabold whitespace-nowrap text-white transition hover:-translate-y-0.5 hover:bg-green-2 lg:inline-flex"
+              className="hidden min-h-12 xl:inline-flex shrink-0 items-center rounded-full bg-green px-6 font-extrabold whitespace-nowrap text-white transition hover:-translate-y-0.5 hover:bg-green-2 "
             >
               Shop today&apos;s pick
             </Link>

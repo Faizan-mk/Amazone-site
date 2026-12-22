@@ -36,24 +36,31 @@ export function SearchBox({
   const [active, setActive] = useState(-1);
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const results = useMemo(() => {
+  const { results, totalMatches } = useMemo(() => {
+    // One letter is enough: match it anywhere in the product name,
+    // description, category or slug. Rank names where a word starts
+    // with the typed letter/word first, so "m" shows Milk/Mask/Mist
+    // before names that merely contain the letter.
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (words.length === 0) return [];
-    return posts
+    if (words.length === 0) return { results: [] as SearchItem[], totalMatches: 0 };
+    const matched = posts
       .map((p) => {
         const title = p.title.toLowerCase();
         const haystack = `${title} ${p.description.toLowerCase()} ${p.categoryLabel.toLowerCase()} ${p.slug.replaceAll("-", " ")}`;
         if (!words.every((w) => haystack.includes(w))) return null;
-        const score = words.reduce(
-          (s, w) => s + (title.startsWith(w) ? 3 : title.includes(w) ? 2 : 1),
-          0,
-        );
+        const titleWords = title.split(/[^a-z0-9]+/).filter(Boolean);
+        const score = words.reduce((s, w) => {
+          if (title.startsWith(w)) return s + 6;
+          if (titleWords.some((tw) => tw.startsWith(w))) return s + 5;
+          if (title.includes(w)) return s + 3;
+          if (p.slug.includes(w)) return s + 2;
+          return s + 1;
+        }, 0);
         return { post: p, score };
       })
       .filter((r): r is { post: SearchItem; score: number } => r !== null)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 8)
-      .map((r) => r.post);
+      .sort((a, b) => b.score - a.score || a.post.title.length - b.post.title.length);
+    return { results: matched.slice(0, 8).map((r) => r.post), totalMatches: matched.length };
   }, [posts, query]);
 
   const showList = open && query.trim().length > 0;
@@ -95,7 +102,7 @@ export function SearchBox({
       className={
         isHero
           ? "relative z-50 w-full max-w-[34rem]"
-          : "relative z-50 order-3 w-full min-w-0 lg:order-none lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
+          : "relative z-50 order-4 w-full min-w-0 lg:order-3 lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
       }
     >
       <form
@@ -190,7 +197,7 @@ export function SearchBox({
                 onClick={goToResults}
                 className="block w-full cursor-pointer border-t border-line bg-green-soft px-4 py-3 text-left font-extrabold text-green transition-colors hover:bg-sage"
               >
-                See all results for “{query.trim()}” →
+                See all {totalMatches} results for “{query.trim()}” →
               </button>
             </>
           ) : (
