@@ -31,7 +31,7 @@ export function Header() {
             <NavLinks />
           </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
-          <div className="order-2 flex shrink-0 items-center gap-3 lg:order-4">
+          <div className="order-2 hidden shrink-0 items-center gap-3 lg:order-4 lg:flex">
             <ThemeToggle />
             <Link
               href="/articles"
