@@ -187,7 +187,7 @@ export function HomePage() {
                   className="object-cover"
                 />
               </span>
-              <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-ink shadow">
+              <span className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
                 {s.label}
               </span>
             </Link>
@@ -223,7 +223,7 @@ export function HomePage() {
                   className="object-cover"
                 />
               </span>
-              <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-ink shadow">
+              <span className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
                 {categories[slug].label}
               </span>
             </Link>

@@ -30,7 +30,7 @@ export function HeroCollage({ guideCount }: { guideCount: number }) {
               sizes="(max-width: 720px) 30vw, 180px"
               className="object-cover"
             />
-            <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-green">
+            <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[#faf6ee] px-3 py-1 text-xs font-extrabold text-[#14532d]">
               {t.label}
             </span>
           </div>

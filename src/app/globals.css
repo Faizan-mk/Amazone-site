@@ -28,6 +28,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
+  .grid > * {
+    min-width: 0;
   }
   body {
     background: var(--color-cream);
@@ -79,6 +91,18 @@ html.dark .bg-gold .text-green {
 }
 html.dark input::placeholder {
   color: #8fa294;
+}
+/* Cream token becomes the dark page background in dark mode, so any text
+   meant to sit on a dark green/footer surface must stay light. */
+html.dark .text-cream {
+  color: #faf6ee;
+}
+html.dark .hover\:text-cream:hover {
+  color: #faf6ee;
+}
+html.dark .bg-gold.text-green,
+html.dark .bg-gold-2.text-green {
+  color: #14532d;
 }
 
 /* ---------- Marquee strip ---------- */
