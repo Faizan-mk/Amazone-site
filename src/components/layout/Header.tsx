@@ -27,11 +27,11 @@ export function Header() {
           <div className="order-1 shrink-0 pl-1 sm:pl-4">
             <Logo tone="dark" compact />
           </div>
-          <div className="order-2 flex min-w-0 flex-1 justify-center px-1 sm:px-2 lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[min(620px,52vw)] lg:flex-none lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <div className="order-3 flex min-w-0 flex-1 justify-end px-1 sm:px-2 lg:order-2 lg:absolute lg:top-1/2 lg:left-1/2 lg:w-[min(620px,52vw)] lg:flex-none lg:-translate-x-1/2 lg:-translate-y-1/2">
             <NavLinks />
           </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
-          <div className="order-3 flex shrink-0 items-center gap-3 lg:order-4">
+          <div className="order-2 flex shrink-0 items-center gap-3 lg:order-4">
             <ThemeToggle />
             <Link
               href="/articles"
