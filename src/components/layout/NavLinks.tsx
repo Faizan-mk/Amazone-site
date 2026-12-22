@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mainNav } from "@/lib/site";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Main navigation: Home / Articles / About / Contact.
@@ -44,7 +45,7 @@ export function NavLinks() {
         {open && (
           <nav
             aria-label="Main"
-            className="absolute top-[calc(100%+12px)] right-0 z-[100] w-60 overflow-hidden rounded-3xl border border-line bg-[#faf6ee] p-2 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.35)]"
+            className="absolute top-[calc(100%+14px)] right-0 z-[100] w-[calc(100vw-24px)] max-w-sm origin-top overflow-hidden rounded-3xl border border-line bg-[#faf6ee] p-2 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.35)]"
           >
             {mainNav.map((item) => (
               <Link
@@ -61,6 +62,10 @@ export function NavLinks() {
                 {item.label}
               </Link>
             ))}
+            <div className="mt-1 flex items-center justify-between rounded-2xl border-t border-line px-5 py-3">
+              <span className="text-[15px] font-bold text-[#14532d]">Day / Night</span>
+              <ThemeToggle />
+            </div>
           </nav>
         )}
       </div>
