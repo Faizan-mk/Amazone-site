@@ -2,38 +2,89 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { mainNav } from "@/lib/site";
 
 /**
- * Main navigation: Home / Articles / About / Contact, always centered
- * in the navbar on mobile and PC. The pill stretches across the space
- * between the logo and the day/night toggle so the navbar looks balanced.
+ * Main navigation: Home / Articles / About / Contact.
+ * PC: wide pill centered in the navbar. Mobile: hamburger icon that
+ * opens the nav menu, like most sites.
  */
 export function NavLinks() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <nav
-      aria-label="Main"
-      className="mx-auto flex w-full max-w-[620px] items-center justify-between gap-0.5 overflow-hidden rounded-full bg-green p-1.5 text-center shadow-soft sm:gap-1 sm:p-2"
-    >
-      {mainNav.map((item) => {
-        const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-        return (
+    <>
+      {/* Mobile: hamburger */}
+      <div className="relative flex w-full justify-end lg:hidden">
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-green text-white shadow-soft transition hover:bg-green-2 focus-visible:outline-3 focus-visible:outline-gold"
+        >
+          {open ? (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
+        </button>
+        {open && (
+          <nav
+            aria-label="Main"
+            className="absolute top-[calc(100%+12px)] right-0 z-[100] w-60 overflow-hidden rounded-3xl border border-line bg-[#faf6ee] p-2 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.35)]"
+          >
+            {mainNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`block rounded-2xl px-5 py-3.5 text-[15px] font-bold transition-colors ${
+                  isActive(item.href)
+                    ? "bg-green text-white"
+                    : "text-[#14532d] hover:bg-green-soft"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
+
+      {/* PC: centered wide pill */}
+      <nav
+        aria-label="Main"
+        className="mx-auto hidden w-full max-w-[620px] items-center justify-between gap-1 overflow-hidden rounded-full bg-green p-2 text-center shadow-soft lg:flex"
+      >
+        {mainNav.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={`flex-1 rounded-full px-1 py-2 text-center text-[11.5px] font-bold whitespace-nowrap transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-gold min-[400px]:px-2 min-[400px]:text-[13px] sm:px-4 sm:py-2.5 sm:text-[15px] lg:px-6 lg:py-3 lg:text-base ${
-              active
+            aria-current={isActive(item.href) ? "page" : undefined}
+            className={`flex-1 rounded-full px-6 py-3 text-center text-base font-bold whitespace-nowrap transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-gold ${
+              isActive(item.href)
                 ? "bg-[#faf6ee] text-[#14532d] hover:bg-[#faf6ee]"
                 : "text-white hover:bg-white/15 hover:text-white"
             }`}
           >
             {item.label}
           </Link>
-        );
-      })}
-    </nav>
+        ))}
+      </nav>
+    </>
   );
 }
