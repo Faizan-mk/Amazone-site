@@ -34,7 +34,7 @@ export function siteGraph() {
         description: siteConfig.description,
         logo,
         image: { "@id": ids.logo },
-        sameAs: [siteConfig.pinterestUrl],
+        sameAs: [siteConfig.pinterestUrl, siteConfig.instagramUrl],
       },
       {
         "@type": "WebSite",
@@ -44,6 +44,11 @@ export function siteGraph() {
         description: siteConfig.description,
         inLanguage: siteConfig.language,
         publisher: { "@id": ids.organization },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/articles")}?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };
