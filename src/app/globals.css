@@ -278,3 +278,127 @@ html.dark .bg-gold-2.text-green {
     height: 320px;
   }
 }
+
+/* ---------- Animation micro-interactions (transform/opacity only) ---------- */
+@layer components {
+  /* Marquee: smooth loop, pauses while hovered or focused */
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee-track {
+    will-change: transform;
+  }
+
+  /* Buttons: hover lift + tap press feedback (Motion whileHover/whileTap pattern in CSS) */
+  .ns-btn {
+    transition: transform 0.25s var(--ease-soft), background-color 0.25s, color 0.25s,
+      box-shadow 0.25s;
+  }
+  .ns-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+  .ns-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Chips: gentle lift on hover, press feedback on tap */
+  .ns-chip {
+    transition: transform 0.2s var(--ease-soft), background-color 0.2s, color 0.2s;
+  }
+  .ns-chip:hover {
+    transform: translateY(-2px);
+  }
+  .ns-chip:active {
+    transform: scale(0.97);
+  }
+
+  /* Cards: hover lift + soft shadow, press feedback */
+  .ns-card {
+    transition: transform 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft);
+  }
+  .ns-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-soft);
+  }
+  .ns-card:active {
+    transform: translateY(-2px) scale(0.99);
+  }
+
+  /* Photo tiles (seasonal / category / Instagram): lift + shadow + label nudge.
+     The picture itself is never scaled or re-cropped, so 9:16 stays full-frame. */
+  .ns-tile {
+    transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft);
+  }
+  .ns-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-soft);
+  }
+  .ns-tile:active {
+    transform: translateY(-2px) scale(0.99);
+  }
+  .ns-tile .ns-tile-label {
+    transition: transform 0.35s var(--ease-soft);
+  }
+  .ns-tile:hover .ns-tile-label {
+    transform: translateY(-3px);
+  }
+
+  /* FAQ: answer fades/slides in when opened; summary reacts on hover */
+  .ns-faq summary {
+    transition: color 0.2s;
+  }
+  .ns-faq summary:hover {
+    color: var(--color-green);
+  }
+  .ns-faq[open] > p {
+    animation: ns-faq-in 0.35s var(--ease-soft);
+  }
+  @keyframes ns-faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-progress] {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Mount-in animation for client-only blocks (search/filter bar, sticky bars) */
+  .ns-pop-in {
+    animation: ns-pop-in 0.45s var(--ease-soft) both;
+  }
+  @keyframes ns-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .ns-rise-in {
+    animation: ns-rise-in 0.4s var(--ease-soft) both;
+  }
+  @keyframes ns-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}

@@ -39,7 +39,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article className="group relative mb-5 break-inside-avoid overflow-hidden rounded-[20px] bg-white pb-4 shadow-[0_10px_28px_rgb(0_0_0/0.10)] transition duration-300 ease-soft hover:-translate-y-1.5 hover:shadow-soft">
+    <article className="group relative mb-5 break-inside-avoid overflow-hidden rounded-[20px] bg-white pb-4 shadow-[0_10px_28px_rgb(0_0_0/0.10)] transition duration-300 ease-soft hover:-translate-y-1.5 hover:shadow-soft active:scale-[0.99]">
       <div className={`relative overflow-hidden bg-sand ${portrait ? "aspect-[9/16]" : ASPECTS[index % ASPECTS.length]}`}>
         <Image
           src={img}

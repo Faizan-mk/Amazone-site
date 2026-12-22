@@ -43,7 +43,7 @@ export function StartHere() {
           <Link
             key={c.href}
             href={c.href}
-            className={`relative flex min-h-52 flex-col gap-2.5 overflow-hidden rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1 ${c.style}`}
+            className={`relative flex min-h-52 flex-col gap-2.5 overflow-hidden rounded-3xl p-7 transition duration-300 hover:-translate-y-1 hover:shadow-soft active:scale-[0.99] ${c.style}`}
           >
             <span className={`max-w-[60%] text-[13px] font-extrabold tracking-wider uppercase ${c.eyebrowStyle}`}>{c.eyebrow}</span>
             <span className="max-w-[85%] pt-14 font-serif text-[28px] leading-[1.1]">{c.title}</span>

@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="mt-16 bg-[#1c2b22] pb-28 text-center text-[#f4efe2] md:pb-0">
       <Container>
         <div
-          data-reveal
+          data-reveal-batch
           className="grid justify-items-center gap-10 py-14 text-center sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]"
         >
           <div className="flex flex-col items-center">
@@ -31,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`NestSorted on Pinterest (${siteConfig.pinterestHandle})`}
-                className="grid size-11 place-items-center rounded-full border-2 border-gold font-extrabold transition hover:bg-gold hover:text-[#1c2b22]"
+                className="ns-btn grid size-11 place-items-center rounded-full border-2 border-gold font-extrabold hover:bg-gold hover:text-[#1c2b22]"
               >
                 P
               </a>
@@ -40,7 +40,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NestSorted on Instagram (@nestsortedfinds)"
-                className="grid size-11 place-items-center rounded-full border-2 border-gold font-extrabold transition hover:bg-gold hover:text-[#1c2b22]"
+                className="ns-btn grid size-11 place-items-center rounded-full border-2 border-gold font-extrabold hover:bg-gold hover:text-[#1c2b22]"
               >
                 ◎
               </a>
@@ -84,7 +84,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-white/20 py-6 text-center text-sm text-[#cfddcf]">
+        <div data-reveal className="border-t border-white/20 py-6 text-center text-sm text-[#cfddcf]">
           <p>
             © {year} {siteConfig.name}. All rights reserved. Photos: StockSnap, rawpixel &amp; Wikimedia Commons
             (pantry jars by Shixart1985, CC BY 4.0).

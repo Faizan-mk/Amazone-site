@@ -20,7 +20,7 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
         >
           ✨ Daily Amazon Finds
         </span>
-        <h1 className="mt-5 mb-5 font-serif text-[clamp(2.75rem,6vw,4.4rem)] leading-[1.04] tracking-tight text-green">
+        <h1 data-split className="mt-5 mb-5 font-serif text-[clamp(2.75rem,6vw,4.4rem)] leading-[1.04] tracking-tight text-green">
           Things you didn&apos;t know you <i className="text-gold-text">needed</i>, found for you every day.
         </h1>
         <p data-intro className="mx-auto mb-7 max-w-[34rem] text-[19px] leading-relaxed text-muted lg:mx-0">
@@ -31,13 +31,13 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
         <div data-intro className="mb-7 flex flex-wrap justify-center gap-3 lg:justify-start">
           <Link
             href="/articles"
-            className="inline-flex min-h-12 items-center rounded-full bg-green px-7 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-green-2"
+            className="ns-btn inline-flex min-h-12 items-center rounded-full bg-green px-7 font-extrabold text-white hover:bg-green-2"
           >
             See today&apos;s picks →
           </Link>
           <Link
             href="#how"
-            className="inline-flex min-h-12 items-center rounded-full border-2 border-gold px-7 font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-gold-soft"
+            className="ns-btn inline-flex min-h-12 items-center rounded-full border-2 border-gold px-7 font-extrabold text-ink hover:bg-gold-soft"
           >
             How it works
           </Link>
@@ -53,7 +53,7 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
             <Link
               key={p.label}
               href={p.href}
-              className="rounded-full bg-green-soft px-3 py-1.5 text-green transition-colors hover:bg-sage"
+              className="ns-chip rounded-full bg-green-soft px-3 py-1.5 text-green hover:bg-sage"
             >
               {p.label}
             </Link>
@@ -63,7 +63,7 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
         <dl data-intro className="mt-9 flex flex-wrap justify-center gap-x-10 gap-y-4 lg:justify-start">
           <div>
             <dt className="sr-only">Product picks</dt>
-            <dd className="font-serif text-3xl text-green">{guideCount}+</dd>
+            <dd data-countup={guideCount} data-countup-suffix="+" className="font-serif text-3xl text-green">{guideCount}+</dd>
             <dd className="text-sm font-bold text-muted">product picks</dd>
           </div>
           <div>
@@ -73,7 +73,7 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
           </div>
           <div>
             <dt className="sr-only">Honest picks</dt>
-            <dd className="font-serif text-3xl text-green">100%</dd>
+            <dd data-countup={100} data-countup-suffix="%" className="font-serif text-3xl text-green">100%</dd>
             <dd className="text-sm font-bold text-muted">honest picks</dd>
           </div>
         </dl>

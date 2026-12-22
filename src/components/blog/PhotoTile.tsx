@@ -63,7 +63,7 @@ export function PhotoTile({ tile }: { tile: Tile }) {
   const tileImg = images[tile.image];
   const portrait = tileImg.height > tileImg.width;
   const cls =
-    "group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-sand transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft";
+    "group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-sand transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft active:scale-[0.99]";
 
   const inner = (
     <>

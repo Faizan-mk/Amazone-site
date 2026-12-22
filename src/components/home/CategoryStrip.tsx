@@ -13,7 +13,7 @@ export function CategoryStrip() {
           <Link
             key={slug}
             href={`/articles?category=${slug}`}
-            className="flex shrink-0 snap-start items-center gap-2.5 rounded-full bg-green-soft py-2 pr-5 pl-2 text-[15px] font-extrabold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-green hover:text-white"
+            className="ns-chip flex shrink-0 snap-start items-center gap-2.5 rounded-full bg-green-soft py-2 pr-5 pl-2 text-[15px] font-extrabold text-ink hover:bg-green hover:text-white"
           >
             <span className={`grid size-10 place-items-center rounded-full text-green ${tint}`}>
               <Icon size={22} />

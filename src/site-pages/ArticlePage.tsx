@@ -115,7 +115,7 @@ export function ArticlePage({ post }: { post: Post }) {
 
           <header className="pt-6 pb-8">
             <h1 className="font-serif text-[clamp(2.4rem,5.5vw,3.75rem)] leading-[1.05] text-green">{post.title}</h1>
-            <p className="mt-4 text-[19px] leading-relaxed text-muted">{post.excerpt}</p>
+            <p data-intro className="mt-4 text-[19px] leading-relaxed text-muted">{post.excerpt}</p>
             <div data-intro className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-bold text-muted">
               <span className="grid size-12 place-items-center rounded-full bg-green font-extrabold text-white" aria-hidden="true">
                 NS
@@ -139,7 +139,7 @@ export function ArticlePage({ post }: { post: Post }) {
                 href="https://www.instagram.com/nestsortedfinds/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-gold px-4 text-sm font-extrabold text-ink transition hover:bg-gold-soft"
+                className="ns-btn inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-gold px-4 text-sm font-extrabold text-ink hover:bg-gold-soft"
               >
                 📷 Instagram
               </a>
@@ -150,6 +150,7 @@ export function ArticlePage({ post }: { post: Post }) {
 
         <Container className={portrait ? "max-w-[600px]" : "max-w-5xl"}>
           <div
+            data-intro
             className={`relative overflow-hidden rounded-[28px] bg-sand shadow-soft ${
               portrait ? "mx-auto aspect-[9/16] w-full" : "aspect-[16/10]"
             }`}
@@ -167,13 +168,13 @@ export function ArticlePage({ post }: { post: Post }) {
             />
           </div>
           {firstPick && (
-            <div className="mx-auto mt-4 w-full">
+            <div data-intro className="mx-auto mt-4 w-full">
               <a
                 href={firstPick.href}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 aria-label={`Check price on Amazon: ${firstPick.name}`}
-                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-green px-6 text-lg font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-green-2"
+                className="ns-btn flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-green px-6 text-lg font-extrabold text-white shadow-soft hover:bg-green-2"
               >
                 Check price on Amazon →
               </a>
@@ -185,7 +186,7 @@ export function ArticlePage({ post }: { post: Post }) {
         </Container>
 
         <Container narrow>
-          <p className="mt-8 rounded-2xl border-l-[5px] border-gold bg-green-soft px-5 py-4 text-[15px] text-ink">
+          <p data-reveal className="mt-8 rounded-2xl border-l-[5px] border-gold bg-green-soft px-5 py-4 text-[15px] text-ink">
             Paid link. {siteConfig.amazonDisclosure} Product links in this post are affiliate links.{" "}
             <Link href="/affiliate-disclosure" className="font-bold text-green underline decoration-gold underline-offset-4">
               Read our disclosure
@@ -193,7 +194,7 @@ export function ArticlePage({ post }: { post: Post }) {
             .
           </p>
 
-          <aside aria-label="At a glance" className="mt-6 rounded-[20px] bg-white p-6 shadow-[0_10px_28px_rgb(0_0_0/0.08)]">
+          <aside data-reveal="zoom" aria-label="At a glance" className="mt-6 rounded-[20px] bg-white p-6 shadow-[0_10px_28px_rgb(0_0_0/0.08)]">
             <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">⚡ At a glance</p>
             <p className="mt-2 text-[17px] leading-relaxed text-ink">{post.excerpt}</p>
             <p className="mt-3 text-sm font-bold text-muted">
@@ -203,7 +204,7 @@ export function ArticlePage({ post }: { post: Post }) {
           </aside>
 
           {toc.length > 1 && (
-            <nav aria-label="In this article" className="mt-6 rounded-[20px] border border-line bg-white p-6">
+            <nav data-reveal aria-label="In this article" className="mt-6 rounded-[20px] border border-line bg-white p-6">
               <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">In this article</p>
               <ol className="mt-3 grid gap-2 font-bold">
                 {toc.map((h, i) => (
@@ -224,7 +225,7 @@ export function ArticlePage({ post }: { post: Post }) {
           <FaqList faqs={post.faqs} />
 
           {related.length > 0 && (
-            <section aria-labelledby="compare-heading" className="mt-14">
+            <section data-reveal aria-labelledby="compare-heading" className="mt-14">
               <h2 id="compare-heading" className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-green">
                 Compare similar finds
               </h2>
@@ -260,7 +261,7 @@ export function ArticlePage({ post }: { post: Post }) {
             </section>
           )}
 
-          <aside aria-label="About NestSorted" className="mt-14 flex flex-col gap-4 rounded-[20px] bg-green-soft p-7 sm:flex-row sm:items-center">
+          <aside data-reveal="left" aria-label="About NestSorted" className="mt-14 flex flex-col gap-4 rounded-[20px] bg-green-soft p-7 sm:flex-row sm:items-center">
             <span className="grid size-16 shrink-0 place-items-center rounded-full bg-green text-xl font-extrabold text-white" aria-hidden="true">
               NS
             </span>
@@ -276,14 +277,14 @@ export function ArticlePage({ post }: { post: Post }) {
             </div>
           </aside>
 
-          <nav aria-label="More categories" className="mt-10">
+          <nav data-reveal aria-label="More categories" className="mt-10">
             <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">More to explore</p>
-            <div className="mt-3 flex flex-wrap gap-2.5">
+            <div data-reveal-batch className="mt-3 flex flex-wrap gap-2.5">
               {categorySlugs.map((slug) => (
                 <Link
                   key={slug}
                   href={`/articles?category=${slug}`}
-                  className="inline-flex min-h-11 items-center rounded-full bg-green-soft px-4 text-sm font-extrabold text-ink transition hover:bg-green hover:text-white"
+                  className="ns-chip inline-flex min-h-11 items-center rounded-full bg-green-soft px-4 text-sm font-extrabold text-ink hover:bg-green hover:text-white"
                 >
                   More {categories[slug].label} finds
                 </Link>
@@ -292,9 +293,9 @@ export function ArticlePage({ post }: { post: Post }) {
           </nav>
 
           {(newerPost || olderPost) && (
-            <nav aria-label="More articles" className="mt-10 grid gap-4 sm:grid-cols-2">
+            <nav data-reveal-batch aria-label="More articles" className="mt-10 grid gap-4 sm:grid-cols-2">
               {olderPost ? (
-                <Link href={`/articles/${olderPost.slug}`} className="rounded-[20px] bg-white p-6 shadow-[0_6px_18px_rgb(0_0_0/0.07)] transition hover:-translate-y-0.5">
+                <Link href={`/articles/${olderPost.slug}`} className="ns-card rounded-[20px] bg-white p-6 shadow-[0_6px_18px_rgb(0_0_0/0.07)]">
                   <span className="text-sm font-extrabold text-gold-text">← Previous find</span>
                   <span className="mt-1.5 block font-serif text-xl leading-snug text-green">{olderPost.title}</span>
                 </Link>
@@ -302,7 +303,7 @@ export function ArticlePage({ post }: { post: Post }) {
                 <span />
               )}
               {newerPost && (
-                <Link href={`/articles/${newerPost.slug}`} className="rounded-[20px] bg-white p-6 text-right shadow-[0_6px_18px_rgb(0_0_0/0.07)] transition hover:-translate-y-0.5">
+                <Link href={`/articles/${newerPost.slug}`} className="ns-card rounded-[20px] bg-white p-6 text-right shadow-[0_6px_18px_rgb(0_0_0/0.07)]">
                   <span className="text-sm font-extrabold text-gold-text">Next find →</span>
                   <span className="mt-1.5 block font-serif text-xl leading-snug text-green">{newerPost.title}</span>
                 </Link>
@@ -310,7 +311,7 @@ export function ArticlePage({ post }: { post: Post }) {
             </nav>
           )}
 
-          <div data-reveal className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-green p-8 text-cream sm:flex-row sm:items-center sm:justify-between">
+          <div data-reveal="zoom" className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-green p-8 text-cream sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-serif text-3xl leading-tight">Saving this for later?</p>
               <p className="mt-1 text-[#cfddcf]">Pin it to your board, then follow us for a new find every day.</p>

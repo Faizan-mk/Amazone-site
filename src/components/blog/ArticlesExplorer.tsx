@@ -59,7 +59,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col gap-4">
+      <div className="ns-pop-in mb-8 flex flex-col gap-4">
         <label htmlFor="article-search" className="sr-only">
           Search the guides
         </label>
@@ -97,7 +97,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
           )}
         />
       ) : (
-        <div className="rounded-3xl border border-line bg-white p-10 text-center">
+        <div className="ns-pop-in rounded-3xl border border-line bg-white p-10 text-center">
           <p className="font-serif text-2xl text-green">No finds match that yet.</p>
           <p className="mt-2 text-muted">Try a shorter word like “kitchen”, “party” or “gift” — or browse the latest picks below.</p>
           <button
@@ -106,7 +106,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
               setText("");
               router.replace(pathname, { scroll: false });
             }}
-            className="mt-5 min-h-11 cursor-pointer rounded-full bg-green px-6 font-extrabold text-white hover:bg-green-2"
+            className="ns-btn mt-5 min-h-11 cursor-pointer rounded-full bg-green px-6 font-extrabold text-white hover:bg-green-2"
           >
             Clear search
           </button>

@@ -47,7 +47,7 @@ export function ProductPick({ name, description, href, disclosureAbove = false }
             href={href}
             target="_blank"
             rel="sponsored nofollow noopener"
-            className="mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-green px-6 text-lg font-extrabold text-white no-underline transition-colors hover:bg-green-2 sm:w-auto"
+            className="ns-btn mt-1 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-green px-6 text-lg font-extrabold text-white no-underline hover:bg-green-2 sm:w-auto"
           >
             Check price on Amazon <ArrowRight size={16} />
           </a>

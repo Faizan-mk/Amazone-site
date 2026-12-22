@@ -38,7 +38,7 @@ export function ArticlesPage() {
           },
         })}
       />
-      <nav aria-label="Breadcrumb" className="pt-10 text-sm font-bold text-muted">
+      <nav data-intro aria-label="Breadcrumb" className="pt-10 text-sm font-bold text-muted">
         <a href="/" className="hover:text-green hover:underline">Home</a> <span aria-hidden="true">›</span> All Articles
       </nav>
       <PageHeader

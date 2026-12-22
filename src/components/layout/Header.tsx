@@ -19,7 +19,7 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-green px-4 py-2.5 text-center text-sm font-extrabold text-white">
+      <div data-intro className="bg-green px-4 py-2.5 text-center text-sm font-extrabold text-white">
         ✨ A new Amazon find every single day — today&apos;s pick is live 👇
       </div>
       <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
@@ -35,7 +35,7 @@ export function Header() {
             <ThemeToggle />
             <Link
               href="/articles"
-              className="hidden min-h-12 xl:inline-flex shrink-0 items-center rounded-full bg-green px-6 font-extrabold whitespace-nowrap text-white transition hover:-translate-y-0.5 hover:bg-green-2 "
+              className="ns-btn hidden min-h-12 xl:inline-flex shrink-0 items-center rounded-full bg-green px-6 font-extrabold whitespace-nowrap text-white hover:bg-green-2"
             >
               Shop today&apos;s pick
             </Link>

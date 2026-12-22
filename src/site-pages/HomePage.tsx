@@ -163,7 +163,7 @@ export function HomePage() {
           />
         </div>
         <CardGrid posts={latest} startIndex={8} />
-        <div className="mt-4 text-center">
+        <div data-reveal className="mt-4 text-center">
           <ButtonLink href="/articles" variant="outline">
             View all articles →
           </ButtonLink>
@@ -184,7 +184,7 @@ export function HomePage() {
             <Link
               key={s.label}
               href={s.href}
-              className="group relative block overflow-hidden rounded-[20px] bg-sand"
+              className="ns-tile group relative block overflow-hidden rounded-[20px] bg-sand"
             >
               <span className="relative block aspect-[9/16]">
                 <Image
@@ -196,7 +196,7 @@ export function HomePage() {
                   className="object-cover"
                 />
               </span>
-              <span className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
+              <span className="ns-tile-label absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
                 {s.label}
               </span>
             </Link>
@@ -218,7 +218,7 @@ export function HomePage() {
             <Link
               key={slug}
               href={`/articles?category=${slug}`}
-              className={`group relative block overflow-hidden rounded-[20px] bg-sand ${
+              className={`ns-tile group relative block overflow-hidden rounded-[20px] bg-sand ${
                 i === 0 ? "col-span-2 row-span-2" : ""
               }`}
             >
@@ -232,7 +232,7 @@ export function HomePage() {
                   className="object-cover"
                 />
               </span>
-              <span className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
+              <span className="ns-tile-label absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-full bg-white px-4 py-2 text-sm leading-tight font-extrabold text-ink shadow">
                 {categories[slug].label}
               </span>
             </Link>
@@ -257,7 +257,7 @@ export function HomePage() {
               key={post.slug}
               href={`/articles/${post.slug}`}
               aria-label={post.title}
-              className="relative block overflow-hidden rounded-[20px] bg-sand"
+              className="ns-tile relative block overflow-hidden rounded-[20px] bg-sand"
             >
               <span className="relative block aspect-[9/16]">
                 <Image
@@ -272,7 +272,7 @@ export function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="mt-6 text-center">
+        <div data-reveal className="mt-6 text-center">
           <ButtonLink href={INSTAGRAM_URL} variant="outline" external>
             Follow on Instagram
           </ButtonLink>
@@ -286,7 +286,7 @@ export function HomePage() {
         </div>
         <div data-reveal-batch className="grid gap-3">
           {homeFaqs.map((f) => (
-            <details key={f.q} className="rounded-2xl bg-white px-6 py-5 shadow-[0_6px_18px_rgb(0_0_0/0.07)]">
+            <details key={f.q} className="ns-faq rounded-2xl bg-white px-6 py-5 shadow-[0_6px_18px_rgb(0_0_0/0.07)]">
               <summary className="min-h-8 cursor-pointer text-lg font-extrabold text-ink">{f.q}</summary>
               <p className="mt-2 leading-relaxed text-muted">{f.a}</p>
             </details>
@@ -296,7 +296,7 @@ export function HomePage() {
 
       {/* Disclosure */}
       <section aria-label="Affiliate disclosure" className="pb-6">
-        <div className="rounded-2xl border-l-[5px] border-gold bg-green-soft px-6 py-5 text-ink">
+        <div data-reveal className="rounded-2xl border-l-[5px] border-gold bg-green-soft px-6 py-5 text-ink">
           <strong>Affiliate disclosure:</strong> {siteConfig.amazonDisclosure} Prices and availability are accurate
           as of the date/time indicated and are subject to change.{" "}
           <Link href="/affiliate-disclosure" className="font-extrabold text-green underline decoration-gold underline-offset-4">

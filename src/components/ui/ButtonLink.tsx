@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function ButtonLink({ href, children, variant = "primary", className = "", external = false }: Props) {
-  const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-extrabold transition-colors duration-200 ${styles[variant]} ${className}`;
+  const cls = `ns-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-extrabold ${styles[variant]} ${className}`;
   if (external) {
     return (
       <a href={href} className={cls} target="_blank" rel="noopener noreferrer">

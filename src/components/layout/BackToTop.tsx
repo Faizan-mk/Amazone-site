@@ -22,7 +22,7 @@ export function BackToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className="fixed right-4 bottom-24 z-40 grid size-12 cursor-pointer place-items-center rounded-full bg-green text-xl font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 md:bottom-6"
+      className="ns-rise-in fixed right-4 bottom-24 z-40 grid size-12 cursor-pointer place-items-center rounded-full bg-green text-xl font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 active:scale-95 md:bottom-6"
     >
       <span aria-hidden="true">↑</span>
     </button>
