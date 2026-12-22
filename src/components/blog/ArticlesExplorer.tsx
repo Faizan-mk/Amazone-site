@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SearchIcon } from "@/components/icons/Icons";
 import { categories, categorySlugs } from "@/lib/categories";
 import type { PostMeta } from "@/lib/posts";
@@ -22,6 +22,10 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
   const query = params.get("q") ?? "";
   // Local copy keeps typing smooth; the URL is updated on every keystroke.
   const [text, setText] = useState(query);
+  // Keep the box in sync when arriving from navbar/hero search or back/forward.
+  useEffect(() => {
+    setText(query);
+  }, [query]);
   const rawCategory = params.get("category") ?? "all";
   const category = rawCategory in categories ? rawCategory : "all";
 
@@ -44,7 +48,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
     return posts.filter((p) => {
       if (category !== "all" && p.category !== category) return false;
       if (words.length === 0) return true;
-      const haystack = `${p.title} ${p.description} ${categories[p.category].label}`.toLowerCase();
+      const haystack = `${p.title} ${p.description} ${p.excerpt} ${categories[p.category].label} ${p.slug.replaceAll("-", " ")}`.toLowerCase();
       return words.every((w) => haystack.includes(w));
     });
   }, [posts, query, category]);
@@ -71,7 +75,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
             }}
             placeholder="Search finds…"
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-none"
+            className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base text-ink outline-none"
           />
         </div>
         <FilterChips options={options} value={category} onChange={(c) => update({ category: c })} label="Filter by space" />

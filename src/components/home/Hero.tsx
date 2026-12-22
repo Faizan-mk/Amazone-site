@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SearchIcon } from "@/components/icons/Icons";
+import { SearchBox, type SearchItem } from "@/components/search/SearchBox";
 import { HeroCollage } from "./HeroCollage";
 
 const popular = [
@@ -10,7 +10,7 @@ const popular = [
 ];
 
 /** Design 1 hero: daily Amazon finds, search, popular searches, stats. */
-export function Hero({ guideCount }: { guideCount: number }) {
+export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIndex: SearchItem[] }) {
   return (
     <div className="grid grid-cols-1 items-center gap-12 pt-12 pb-12 *:min-w-0 lg:grid-cols-[1.05fr_.95fr] lg:pt-16">
       <div>
@@ -43,33 +43,9 @@ export function Hero({ guideCount }: { guideCount: number }) {
           </Link>
         </div>
 
-        {/* Plain GET form: works without JavaScript and lands on the Articles page with the search applied. */}
-        <form
-          data-intro
-          action="/articles"
-          method="get"
-          role="search"
-          className="flex max-w-[34rem] items-center gap-1.5 rounded-full border-[1.5px] border-line bg-white py-1.5 pr-1.5 pl-5 shadow-[0_10px_30px_-16px_rgb(0_0_0/0.25)] transition-colors focus-within:border-green"
-        >
-          <SearchIcon className="shrink-0 text-muted" />
-          <label htmlFor="hero-search" className="sr-only">
-            Search the finds
-          </label>
-          <input
-            id="hero-search"
-            name="q"
-            type="search"
-            placeholder="Search “milk frother”, “party dress”…"
-            autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base text-ink outline-none"
-          />
-          <button
-            type="submit"
-            className="min-h-12 cursor-pointer rounded-full bg-green px-6 font-extrabold text-white transition-colors hover:bg-green-2"
-          >
-            Search
-          </button>
-        </form>
+        <div data-intro>
+          <SearchBox posts={searchIndex} variant="hero" placeholder="Search “milk frother”, “party dress”…" />
+        </div>
 
         <div data-intro className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold text-muted">
           <span>Popular searches:</span>

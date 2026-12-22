@@ -1,11 +1,21 @@
 import Link from "next/link";
-import { SearchIcon } from "@/components/icons/Icons";
+import { getImage } from "@/assets/images";
+import { SearchBox, type SearchItem } from "@/components/search/SearchBox";
+import { categories } from "@/lib/categories";
+import { getAllPostMeta } from "@/lib/posts";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 /** Announcement bar + white navbar (Design 1 "Light Clean"). */
 export function Header() {
+  const searchIndex: SearchItem[] = getAllPostMeta().map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    categoryLabel: categories[p.category].label,
+    imageSrc: getImage(p.image).src,
+  }));
   return (
     <>
       <div className="bg-green px-4 py-2.5 text-center text-sm font-extrabold text-white">
@@ -15,25 +25,7 @@ export function Header() {
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5 lg:flex-nowrap lg:gap-x-5">
           <Logo tone="dark" />
           <NavLinks />
-          <form
-            action="/articles"
-            method="get"
-            role="search"
-            className="order-3 flex w-full min-w-0 items-center gap-2 rounded-full bg-green-soft px-4 py-2 lg:order-none lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
-          >
-            <SearchIcon className="shrink-0 text-muted" />
-            <label htmlFor="nav-search" className="sr-only">
-              Search finds
-            </label>
-            <input
-              id="nav-search"
-              name="q"
-              type="search"
-              placeholder="Search finds…"
-              autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none lg:w-36"
-            />
-          </form>
+          <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
           <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
             <ThemeToggle />
             <Link

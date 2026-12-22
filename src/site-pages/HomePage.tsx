@@ -96,7 +96,16 @@ export function HomePage() {
         })}
       />
 
-      <Hero guideCount={posts.length} />
+      <Hero
+        guideCount={posts.length}
+        searchIndex={posts.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          description: p.description,
+          categoryLabel: categories[p.category].label,
+          imageSrc: getImage(p.image).src,
+        }))}
+      />
       <CategoryStrip />
 
       {/* Marquee strip */}
