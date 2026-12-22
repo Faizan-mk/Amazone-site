@@ -19,6 +19,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numer
 
 export function ArticlePage({ post }: { post: Post }) {
   const img = getImage(post.image);
+  const portrait = img.height > img.width;
   const url = absoluteUrl(`/articles/${post.slug}`);
   const imageUrl = absoluteUrl(img.src);
   const related = getRelatedPosts(post.slug, 3);
@@ -108,8 +109,12 @@ export function ArticlePage({ post }: { post: Post }) {
           </header>
         </Container>
 
-        <Container className="max-w-5xl">
-          <div data-parallax className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-sand shadow-soft">
+        <Container className={portrait ? "max-w-[600px]" : "max-w-5xl"}>
+          <div
+            className={`relative overflow-hidden rounded-[28px] bg-sand shadow-soft ${
+              portrait ? "mx-auto aspect-[9/16] w-full" : "aspect-[16/10]"
+            }`}
+          >
             <Image
               src={img}
               alt={post.imageAlt}
@@ -117,7 +122,7 @@ export function ArticlePage({ post }: { post: Post }) {
               preload
               fetchPriority="high"
               placeholder="blur"
-              sizes="(max-width: 1024px) 100vw, 984px"
+              sizes={portrait ? "(max-width: 640px) 92vw, 560px" : "(max-width: 1024px) 100vw, 984px"}
               className="object-cover"
               style={{ objectPosition: getImagePosition(post.image) }}
             />

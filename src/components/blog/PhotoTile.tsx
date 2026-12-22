@@ -60,19 +60,21 @@ export const inspirationTiles: Tile[] = [
 
 export function PhotoTile({ tile }: { tile: Tile }) {
   const isPinterest = tile.href === "pinterest";
+  const tileImg = images[tile.image];
+  const portrait = tileImg.height > tileImg.width;
   const cls =
     "group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-sand transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft";
 
   const inner = (
     <>
-      <div className={`relative ${tile.aspect}`}>
+      <div className={`relative ${portrait ? "aspect-[9/16]" : tile.aspect}`}>
         <Image
-          src={images[tile.image]}
+          src={tileImg}
           alt={tile.alt}
           fill
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
-          className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105"
+          className={`object-cover transition-transform duration-700 ease-soft ${portrait ? "" : "group-hover:scale-105"}`}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white">

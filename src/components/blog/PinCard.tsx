@@ -13,7 +13,8 @@ const ASPECT_RATIOS = [4 / 3, 1, 3 / 2, 5 / 4];
 
 /** Estimated card height relative to its width, used by the masonry layout. */
 export function pinCardWeight(index: number, showExcerpt = index % 2 === 0): number {
-  return ASPECT_RATIOS[index % ASPECT_RATIOS.length] + 0.42 + (showExcerpt ? 0.3 : 0);
+  // Cards now show the full portrait picture (9:16 frame), so estimate that height.
+  return 16 / 9 + 0.42 + (showExcerpt ? 0.3 : 0);
 }
 
 type Props = {
@@ -32,12 +33,13 @@ type Props = {
  */
 export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headingLevel = 3, priority = false }: Props) {
   const img = getImage(post.image);
+  const portrait = img.height > img.width;
   const href = `/articles/${post.slug}`;
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <article className="group relative mb-5 break-inside-avoid rounded-3xl border border-[#f0e8d7] bg-white p-2.5 pb-4 transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft">
-      <div className={`relative overflow-hidden rounded-[18px] bg-sand ${ASPECTS[index % ASPECTS.length]}`}>
+      <div className={`relative overflow-hidden rounded-[18px] bg-sand ${portrait ? "aspect-[9/16]" : ASPECTS[index % ASPECTS.length]}`}>
         <Image
           src={img}
           alt={post.imageAlt}
@@ -46,7 +48,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
           fetchPriority={priority ? "high" : undefined}
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
-          className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105"
+          className={`object-cover transition-transform duration-700 ease-soft ${portrait ? "" : "group-hover:scale-105"}`}
           style={{ objectPosition: getImagePosition(post.image) }}
         />
         <CategoryTag category={post.category} className="absolute top-2.5 left-2.5" />

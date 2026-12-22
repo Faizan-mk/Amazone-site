@@ -10,11 +10,17 @@ type Props = {
 
 /** A photo inside a post, e.g. <Photo image="heated-blanket-sofa" alt="..." caption="..." />. */
 export function Photo({ image, alt, caption }: Props) {
+  const img = getImage(image);
+  const portrait = img.height > img.width;
   return (
     <figure className="not-prose my-8">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand shadow-soft sm:aspect-[4/3]">
+      <div
+        className={`relative overflow-hidden rounded-3xl bg-sand shadow-soft ${
+          portrait ? "mx-auto aspect-[9/16] w-full max-w-[520px]" : "aspect-[4/5] sm:aspect-[4/3]"
+        }`}
+      >
         <Image
-          src={getImage(image)}
+          src={img}
           alt={alt}
           fill
           placeholder="blur"
