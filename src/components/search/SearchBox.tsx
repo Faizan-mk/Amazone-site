@@ -102,7 +102,7 @@ export function SearchBox({
       className={
         isHero
           ? "relative z-50 w-full max-w-[34rem]"
-          : "relative z-50 order-4 w-full min-w-0 lg:order-3 lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
+          : "relative z-50 col-span-3 row-start-2 w-full min-w-0 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:w-52 lg:shrink-0 xl:w-60"
       }
     >
       <form
