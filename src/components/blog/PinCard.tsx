@@ -5,6 +5,7 @@ import { ArrowRight } from "@/components/icons/Icons";
 import { CategoryTag } from "@/components/ui/CategoryTag";
 import type { PostMeta } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
+import { SaveFindButton } from "./SavedFinds";
 import { SaveToPinterest } from "./SaveToPinterest";
 
 /** Varying photo shapes give the Pinterest-style masonry its rhythm. */
@@ -38,8 +39,8 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article className="group relative mb-5 break-inside-avoid rounded-3xl border border-[#f0e8d7] bg-white p-2.5 pb-4 transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft">
-      <div className={`relative overflow-hidden rounded-[18px] bg-sand ${portrait ? "aspect-[9/16]" : ASPECTS[index % ASPECTS.length]}`}>
+    <article className="group relative mb-5 break-inside-avoid overflow-hidden rounded-[20px] bg-white pb-4 shadow-[0_10px_28px_rgb(0_0_0/0.10)] transition duration-300 ease-soft hover:-translate-y-1.5 hover:shadow-soft">
+      <div className={`relative overflow-hidden bg-sand ${portrait ? "aspect-[9/16]" : ASPECTS[index % ASPECTS.length]}`}>
         <Image
           src={img}
           alt={post.imageAlt}
@@ -61,16 +62,19 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
         className="absolute top-5 right-5 z-10 opacity-100 md:-translate-y-1 md:opacity-0 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:group-hover:translate-y-0 md:group-hover:opacity-100"
       />
 
-      <Heading className="mx-2 mt-3.5 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
+      <Heading className="mx-4 mt-4 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl">
           {post.title}
         </Link>
       </Heading>
-      {showExcerpt && <p className="mx-2 mb-3 text-[15px] leading-normal text-muted">{post.excerpt}</p>}
-      <div className="mx-2 flex items-center justify-between text-[13px] font-bold text-muted">
+      {showExcerpt && <p className="mx-4 mb-3 text-[15px] leading-normal text-muted">{post.excerpt}</p>}
+      <div className="mx-4 flex items-center justify-between text-[13px] font-bold text-muted">
         <span>{post.readingMinutes} min read</span>
-        <span className="grid size-9 place-items-center rounded-full bg-cream-2 text-green transition-colors group-hover:bg-green group-hover:text-white" aria-hidden="true">
-          <ArrowRight size={16} />
+        <span className="flex items-center gap-2">
+          <SaveFindButton find={{ slug: post.slug, title: post.title, imageSrc: img.src }} />
+          <span className="grid size-9 place-items-center rounded-full bg-cream-2 text-green transition-colors group-hover:bg-green group-hover:text-white" aria-hidden="true">
+            <ArrowRight size={16} />
+          </span>
         </span>
       </div>
     </article>

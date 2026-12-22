@@ -57,6 +57,9 @@ export const viewport: Viewport = {
 // Marks the page as "animations on" before first paint, so intro elements can start hidden
 // without a flash. Fail-safe: if the animation script never starts (blocked JS, slow network),
 // the class is removed after 3 seconds and everything shows normally.
+// Dark/light mode: apply the saved choice before first paint (design only).
+const themeBootScript = `(function(){try{var m=localStorage.getItem('nestsorted-mode');if(m==='dark')document.documentElement.classList.add('dark')}catch(e){}})();`;
+
 const motionBootScript = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('js-motion');setTimeout(function(){if(!window.__nsMotion)d.classList.remove('js-motion')},3000)}catch(e){}})();`;
 
 // Google tag (container GTM-KQS2WF99). Loaded once here, so it runs on every page. Do not add it to single pages.
@@ -73,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script async src={googleTagSrc} />
         <script dangerouslySetInnerHTML={{ __html: googleTagScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="flex min-h-full flex-col">

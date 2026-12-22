@@ -1,24 +1,50 @@
-import { PinterestIcon } from "@/components/icons/Icons";
-import { siteConfig } from "@/lib/site";
+import Link from "next/link";
+import { SearchIcon } from "@/components/icons/Icons";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
 
+/** Announcement bar + white navbar (Design 1 "Light Clean"). */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 rounded-full bg-green py-2 pr-2 pl-5 shadow-soft">
-        <Logo />
-        <NavLinks />
-        <a
-          href={siteConfig.pinterestUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-4 text-sm font-extrabold text-green transition-colors hover:bg-gold-2"
-        >
-          <PinterestIcon size={16} />
-          <span>Follow</span>
-        </a>
+    <>
+      <div className="bg-green px-4 py-2.5 text-center text-sm font-extrabold text-white">
+        ✨ A new Amazon find every single day — today&apos;s pick is live 👇
       </div>
-    </header>
+      <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-5 gap-y-3 px-5 py-3.5">
+          <Logo tone="dark" />
+          <NavLinks />
+          <form
+            action="/articles"
+            method="get"
+            role="search"
+            className="order-3 flex w-full items-center gap-2 rounded-full bg-green-soft px-4 py-2 lg:order-none lg:ml-auto lg:w-auto"
+          >
+            <SearchIcon className="shrink-0 text-muted" />
+            <label htmlFor="nav-search" className="sr-only">
+              Search finds
+            </label>
+            <input
+              id="nav-search"
+              name="q"
+              type="search"
+              placeholder="Search finds…"
+              autoComplete="off"
+              className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none lg:w-36"
+            />
+          </form>
+          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+            <ThemeToggle />
+            <Link
+              href="/articles"
+              className="hidden min-h-12 items-center rounded-full bg-green px-6 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-green-2 sm:inline-flex"
+            >
+              Shop today&apos;s pick
+            </Link>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

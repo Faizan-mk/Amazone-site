@@ -38,10 +38,13 @@ export function ArticlesPage() {
           },
         })}
       />
+      <nav aria-label="Breadcrumb" className="pt-10 text-sm font-bold text-muted">
+        <a href="/" className="hover:text-green hover:underline">Home</a> <span aria-hidden="true">›</span> All Articles
+      </nav>
       <PageHeader
-        eyebrow="All guides"
-        title="Small-space organization articles"
-        intro="Every guide includes measuring tips, step-by-step instructions, common mistakes to avoid and a short FAQ. Search or pick a space to filter."
+        eyebrow="All finds"
+        title="Every pick, one place"
+        intro="Search or tap a category to filter the finds — home, kitchen, beauty, fashion, party, gadgets and gifts."
       />
 
       {/* The search reads the URL, so it renders after load. The fallback shows every guide so the page is never empty. */}

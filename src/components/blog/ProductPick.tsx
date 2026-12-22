@@ -36,7 +36,7 @@ export function ProductPick({ name, description, href, disclosureAbove = false }
   return (
     <div className="not-prose my-8">
       {disclosureAbove && disclosure}
-      <aside className="overflow-hidden rounded-3xl border border-line bg-white" aria-label={`Our pick: ${name}`}>
+      <aside className="overflow-hidden rounded-[20px] border-2 border-gold bg-green-soft" aria-label={`Our pick: ${name}`}>
         <div className="flex flex-col gap-3 p-5 sm:p-6">
           <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold-soft px-3 py-1 text-xs font-extrabold tracking-wide text-gold-text uppercase">
             <TagIcon size={13} /> Our pick
@@ -51,6 +51,9 @@ export function ProductPick({ name, description, href, disclosureAbove = false }
           >
             Check price on Amazon <ArrowRight size={16} />
           </a>
+          <p className="text-xs text-muted">
+            Prices and availability can change — check the current price on Amazon.
+          </p>
         </div>
       </aside>
       {!disclosureAbove && disclosure}

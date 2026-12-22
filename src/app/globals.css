@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (NestSorted: deep green, gold, cream) ---------- */
+/* ---------- Design 1 "Light Clean" tokens (deep green, gold, cream) ---------- */
 @theme {
-  --color-green: #22432d;
-  --color-green-2: #2f5a3e;
-  --color-green-soft: #dce6d6;
+  --color-green: #14532d;
+  --color-green-2: #1d6b3c;
+  --color-green-soft: #eef3ea;
   --color-sage: #c9d8c2;
-  --color-gold: #d4a84b;
+  --color-gold: #c9a227;
   --color-gold-2: #e9c877;
   --color-gold-soft: #f3e6c4;
   --color-gold-text: #7f5c12;
-  --color-cream: #faf5ea;
+  --color-cream: #faf6ee;
   --color-cream-2: #f3ecdc;
   --color-sand: #e7d9c2;
-  --color-ink: #1d2921;
-  --color-muted: #525e56;
+  --color-ink: #1c2b22;
+  --color-muted: #5b6b60;
   --color-line: #e8dec8;
   --color-pin: #b5242b;
 
   --font-serif: var(--font-dm-serif), Georgia, serif;
   --font-sans: var(--font-nunito), system-ui, sans-serif;
 
-  --shadow-soft: 0 18px 40px -18px rgb(34 67 45 / 0.35);
+  --shadow-soft: 0 18px 40px -18px rgb(20 83 45 / 0.35);
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -35,6 +35,7 @@
     font-family: var(--font-sans);
     font-weight: 500;
     -webkit-font-smoothing: antialiased;
+    transition: background 0.35s, color 0.35s;
   }
   :focus-visible {
     outline: 3px solid var(--color-gold);
@@ -43,6 +44,57 @@
   }
   ::selection {
     background: var(--color-gold-soft);
+  }
+}
+
+/* ---------- Dark mode (navbar toggle adds .dark to <html>) ---------- */
+html.dark {
+  --color-cream: #0c1210;
+  --color-cream-2: #16201b;
+  --color-ink: #f4efe2;
+  --color-muted: #b9c4ba;
+  --color-line: #2a3a30;
+  --color-green-soft: #1d2a22;
+  --color-sage: #33503c;
+  --color-gold-soft: #2a2415;
+  --color-gold-text: #e9c877;
+  --color-sand: #1d2a22;
+}
+html.dark body {
+  background: #0c1210;
+  color: #f4efe2;
+}
+html.dark .bg-white {
+  background-color: #16201b;
+}
+html.dark .text-green {
+  color: #a8d5b5;
+}
+html.dark .border-green {
+  border-color: #7fb08c;
+}
+html.dark .bg-green .text-green,
+html.dark .bg-gold .text-green {
+  color: #14532d;
+}
+html.dark input::placeholder {
+  color: #8fa294;
+}
+
+/* ---------- Marquee strip ---------- */
+@layer components {
+  .marquee {
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: ns-marquee 28s linear infinite;
+  }
+  @keyframes ns-marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
@@ -97,6 +149,10 @@
     color: var(--color-green);
     scroll-margin-top: 110px;
   }
+  html.dark .article-body h2,
+  html.dark .article-body h3 {
+    color: #a8d5b5;
+  }
   .article-body h3 {
     margin-top: 2rem;
     font-size: 1.3rem;
@@ -113,6 +169,9 @@
     text-decoration-color: var(--color-gold);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
+  }
+  html.dark .article-body a {
+    color: #a8d5b5;
   }
   .article-body ul, .article-body ol { padding-left: 1.4rem; }
   .article-body ul { list-style: disc; }
@@ -136,10 +195,7 @@
   }
 }
 
-/* ── Motion ─────────────────────────────────────────────────────────────
-   Only above-the-fold intro elements are pre-hidden, and only when the
-   boot script confirmed JavaScript + motion are on (see layout.tsx).
-   GSAP then fades them in. Everything else stays visible until GSAP runs. */
+/* Motion: only above-the-fold intro elements are pre-hidden (see layout.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .js-motion [data-intro],
   .js-motion [data-split],

@@ -93,6 +93,30 @@ export function AboutPage() {
         </section>
       </div>
 
+      <section aria-labelledby="choose-heading" className="mt-14">
+        <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">Our promise</p>
+        <h2 id="choose-heading" className="mt-2 font-serif text-4xl leading-tight text-green">
+          How we choose picks
+        </h2>
+        <ol data-reveal-batch className="mt-7 grid gap-5 md:grid-cols-3">
+          {[
+            { num: "01", title: "Real demand", text: "Products people search for daily and buy on Amazon — not random listings." },
+            { num: "02", title: "Honest notes", text: "What it is, who it suits, and what to know before you buy. No fake reviews." },
+            { num: "03", title: "Clear links", text: "Every article has one clear Amazon button and a clear disclosure." },
+          ].map((step) => (
+            <li key={step.num} className="rounded-[20px] bg-green-soft p-7">
+              <span className="font-serif text-4xl text-gold-text">{step.num}</span>
+              <h3 className="mt-3 mb-1.5 text-xl font-extrabold text-green">{step.title}</h3>
+              <p className="text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="/articles" variant="primary">Browse the finds →</ButtonLink>
+          <ButtonLink href="/contact" variant="outline">Say hello</ButtonLink>
+        </div>
+      </section>
+
       <section data-reveal className="mt-14 rounded-[32px] bg-gold-soft p-8 sm:p-12">
         <h2 className="font-serif text-3xl leading-tight text-green">About affiliate links</h2>
         <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-ink">

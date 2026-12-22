@@ -69,7 +69,7 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
               setText(e.target.value);
               update({ q: e.target.value });
             }}
-            placeholder="Search “pantry door”, “under sink”…"
+            placeholder="Search finds…"
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-none"
           />
@@ -79,8 +79,8 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
 
       <p role="status" className="mb-5 text-sm font-bold text-muted">
         {visible.length === posts.length
-          ? `${posts.length} guides`
-          : `${visible.length} of ${posts.length} guides`}
+          ? `${posts.length} finds`
+          : `${visible.length} of ${posts.length} finds`}
       </p>
 
       {visible.length > 0 ? (
@@ -94,8 +94,8 @@ export function ArticlesExplorer({ posts }: { posts: PostMeta[] }) {
         />
       ) : (
         <div className="rounded-3xl border border-line bg-white p-10 text-center">
-          <p className="font-serif text-2xl text-green">No guides match that yet.</p>
-          <p className="mt-2 text-muted">Try a shorter word like “pantry”, “drawer” or “bathroom”.</p>
+          <p className="font-serif text-2xl text-green">No finds match that yet.</p>
+          <p className="mt-2 text-muted">Try a shorter word like “kitchen”, “party” or “gift” — or browse the latest picks below.</p>
           <button
             type="button"
             onClick={() => {

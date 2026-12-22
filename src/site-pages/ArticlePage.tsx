@@ -5,13 +5,17 @@ import { getImage, getImagePosition } from "@/assets/images";
 import { FaqList } from "@/components/blog/FaqList";
 import { Masonry } from "@/components/blog/Masonry";
 import { PinCard, pinCardWeight } from "@/components/blog/PinCard";
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { RecentTracker } from "@/components/blog/SavedFinds";
 import { SaveToPinterest } from "@/components/blog/SaveToPinterest";
+import { CopyLinkButton } from "@/components/blog/ShareButtons";
+import { StickyBuyBar } from "@/components/blog/StickyBuyBar";
 import { ClockIcon, PinterestIcon } from "@/components/icons/Icons";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { categoryLabel } from "@/lib/categories";
-import { getRelatedPosts, type Post } from "@/lib/posts";
+import { categories, categoryLabel, categorySlugs } from "@/lib/categories";
+import { getAllPostMeta, getRelatedPosts, type Post } from "@/lib/posts";
 import { breadcrumbs, ids } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -23,6 +27,18 @@ export function ArticlePage({ post }: { post: Post }) {
   const url = absoluteUrl(`/articles/${post.slug}`);
   const imageUrl = absoluteUrl(img.src);
   const related = getRelatedPosts(post.slug, 3);
+  const allPosts = getAllPostMeta();
+  const postIndex = allPosts.findIndex((p) => p.slug === post.slug);
+  const newerPost = postIndex > 0 ? allPosts[postIndex - 1] : undefined;
+  const olderPost = postIndex >= 0 && postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : undefined;
+  // Table of contents from the article's own ## headings (ids match mdx-components slugify).
+  const toc = [...post.body.matchAll(/^##\s+(.+)$/gm)].map((m) => {
+    const text = m[1].replace(/[*_`]/g, "").trim();
+    return { text, id: text.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-") };
+  });
+  // First "Our pick" product in the article, for the sticky mobile buy bar.
+  const pickMatch = post.body.match(/<ProductPick[\s\S]*?name="([^"]+)"[\s\S]*?href="([^"]+)"/);
+  const firstPick = pickMatch ? { name: pickMatch[1], href: pickMatch[2] } : undefined;
 
   const wordCount = post.body.split(/\s+/).filter(Boolean).length;
 
@@ -79,6 +95,8 @@ export function ArticlePage({ post }: { post: Post }) {
   return (
     <>
       <JsonLd data={structuredData} />
+      <ReadingProgress />
+      <RecentTracker find={{ slug: post.slug, title: post.title, imageSrc: img.src }} />
       <article>
         <Container narrow>
           <nav data-intro aria-label="Breadcrumb" className="pt-10 text-sm font-bold text-muted">
@@ -98,13 +116,34 @@ export function ArticlePage({ post }: { post: Post }) {
           <header className="pt-6 pb-8">
             <h1 className="font-serif text-[clamp(2.4rem,5.5vw,3.75rem)] leading-[1.05] text-green">{post.title}</h1>
             <p className="mt-4 text-[19px] leading-relaxed text-muted">{post.excerpt}</p>
-            <div data-intro className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-bold text-muted">
-              <span className="rounded-full bg-green-soft px-3 py-1 text-green">{categoryLabel(post.category)}</span>
-              <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
-              <span className="inline-flex items-center gap-1.5">
-                <ClockIcon size={16} /> {post.readingMinutes} min read
+            <div data-intro className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm font-bold text-muted">
+              <span className="grid size-12 place-items-center rounded-full bg-green font-extrabold text-white" aria-hidden="true">
+                NS
               </span>
-              <SaveToPinterest url={url} media={imageUrl} description={post.title} label="Save to Pinterest" className="ml-auto" />
+              <span>
+                <span className="block text-ink">NestSorted Team</span>
+                <time dateTime={post.updated ?? post.date}>
+                  {post.updated ? "Updated " : ""}
+                  {dateFormat.format(new Date(post.updated ?? post.date))}
+                </time>{" "}
+                ·{" "}
+                <span className="inline-flex items-center gap-1">
+                  <ClockIcon size={15} /> {post.readingMinutes} min read
+                </span>
+              </span>
+              <span className="rounded-full bg-green-soft px-3 py-1 text-green">{categoryLabel(post.category)}</span>
+            </div>
+            <div data-intro className="mt-5 flex flex-wrap gap-2.5">
+              <SaveToPinterest url={url} media={imageUrl} description={post.title} label="📌 Pin it" />
+              <a
+                href="https://www.instagram.com/nestsortedfinds/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-gold px-4 text-sm font-extrabold text-ink transition hover:bg-gold-soft"
+              >
+                📷 Instagram
+              </a>
+              <CopyLinkButton url={url} />
             </div>
           </header>
         </Container>
@@ -130,13 +169,37 @@ export function ArticlePage({ post }: { post: Post }) {
         </Container>
 
         <Container narrow>
-          <p className="mt-8 rounded-2xl border border-line bg-white px-5 py-4 text-[15px] text-muted">
-            NestSorted shares organizing ideas, not product tests. Product links in this post are affiliate links.{" "}
+          <p className="mt-8 rounded-2xl border-l-[5px] border-gold bg-green-soft px-5 py-4 text-[15px] text-ink">
+            Paid link. {siteConfig.amazonDisclosure} Product links in this post are affiliate links.{" "}
             <Link href="/affiliate-disclosure" className="font-bold text-green underline decoration-gold underline-offset-4">
               Read our disclosure
             </Link>
             .
           </p>
+
+          <aside aria-label="At a glance" className="mt-6 rounded-[20px] bg-white p-6 shadow-[0_10px_28px_rgb(0_0_0/0.08)]">
+            <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">⚡ At a glance</p>
+            <p className="mt-2 text-[17px] leading-relaxed text-ink">{post.excerpt}</p>
+            <p className="mt-3 text-sm font-bold text-muted">
+              {categoryLabel(post.category)} · {post.readingMinutes} min read · Prices and availability can change —
+              check the current price on Amazon.
+            </p>
+          </aside>
+
+          {toc.length > 1 && (
+            <nav aria-label="In this article" className="mt-6 rounded-[20px] border border-line bg-white p-6">
+              <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">In this article</p>
+              <ol className="mt-3 grid gap-2 font-bold">
+                {toc.map((h, i) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} className="text-ink hover:text-green hover:underline">
+                      <span className="text-gold-text">{i + 1}.</span> {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
 
           <div className="article-body mt-10">
             <MDXRemote source={post.body} components={mdxComponents} />
@@ -144,10 +207,97 @@ export function ArticlePage({ post }: { post: Post }) {
 
           <FaqList faqs={post.faqs} />
 
+          {related.length > 0 && (
+            <section aria-labelledby="compare-heading" className="mt-14">
+              <h2 id="compare-heading" className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-green">
+                Compare similar finds
+              </h2>
+              <div className="mt-5 overflow-x-auto rounded-[20px] border border-line bg-white">
+                <table className="w-full min-w-[520px] text-left text-[15px]">
+                  <thead>
+                    <tr className="border-b border-line text-sm tracking-wide text-muted uppercase">
+                      <th scope="col" className="px-5 py-3.5">Find</th>
+                      <th scope="col" className="px-5 py-3.5">Category</th>
+                      <th scope="col" className="px-5 py-3.5">Read</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-line bg-green-soft font-bold">
+                      <td className="px-5 py-3.5 text-ink">{post.title} (this pick)</td>
+                      <td className="px-5 py-3.5">{categoryLabel(post.category)}</td>
+                      <td className="px-5 py-3.5">{post.readingMinutes} min</td>
+                    </tr>
+                    {related.map((r) => (
+                      <tr key={r.slug} className="border-b border-line last:border-0">
+                        <td className="px-5 py-3.5">
+                          <Link href={`/articles/${r.slug}`} className="font-bold text-ink hover:text-green hover:underline">
+                            {r.title}
+                          </Link>
+                        </td>
+                        <td className="px-5 py-3.5">{categoryLabel(r.category)}</td>
+                        <td className="px-5 py-3.5">{r.readingMinutes} min</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          <aside aria-label="About NestSorted" className="mt-14 flex flex-col gap-4 rounded-[20px] bg-green-soft p-7 sm:flex-row sm:items-center">
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-green text-xl font-extrabold text-white" aria-hidden="true">
+              NS
+            </span>
+            <div>
+              <p className="font-serif text-2xl text-green">NestSorted Team</p>
+              <p className="mt-1 leading-relaxed text-muted">
+                We track what people search for and buy every day, then share one honest pick at a time. No fake
+                reviews, no invented testing.{" "}
+                <Link href="/about" className="font-extrabold text-green underline decoration-gold underline-offset-4">
+                  How we choose picks
+                </Link>
+              </p>
+            </div>
+          </aside>
+
+          <nav aria-label="More categories" className="mt-10">
+            <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">More to explore</p>
+            <div className="mt-3 flex flex-wrap gap-2.5">
+              {categorySlugs.map((slug) => (
+                <Link
+                  key={slug}
+                  href={`/articles?category=${slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full bg-green-soft px-4 text-sm font-extrabold text-ink transition hover:bg-green hover:text-white"
+                >
+                  More {categories[slug].label} finds
+                </Link>
+              ))}
+            </div>
+          </nav>
+
+          {(newerPost || olderPost) && (
+            <nav aria-label="More articles" className="mt-10 grid gap-4 sm:grid-cols-2">
+              {olderPost ? (
+                <Link href={`/articles/${olderPost.slug}`} className="rounded-[20px] bg-white p-6 shadow-[0_6px_18px_rgb(0_0_0/0.07)] transition hover:-translate-y-0.5">
+                  <span className="text-sm font-extrabold text-gold-text">← Previous find</span>
+                  <span className="mt-1.5 block font-serif text-xl leading-snug text-green">{olderPost.title}</span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {newerPost && (
+                <Link href={`/articles/${newerPost.slug}`} className="rounded-[20px] bg-white p-6 text-right shadow-[0_6px_18px_rgb(0_0_0/0.07)] transition hover:-translate-y-0.5">
+                  <span className="text-sm font-extrabold text-gold-text">Next find →</span>
+                  <span className="mt-1.5 block font-serif text-xl leading-snug text-green">{newerPost.title}</span>
+                </Link>
+              )}
+            </nav>
+          )}
+
           <div data-reveal className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-green p-8 text-cream sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-serif text-3xl leading-tight">Saving this for later?</p>
-              <p className="mt-1 text-[#cfddcf]">Pin it to your board, then follow us for one new small-space idea each week.</p>
+              <p className="mt-1 text-[#cfddcf]">Pin it to your board, then follow us for a new find every day.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <SaveToPinterest url={url} media={imageUrl} description={post.title} label="Save this guide" />
@@ -168,7 +318,7 @@ export function ArticlePage({ post }: { post: Post }) {
         <Container className="pt-16">
           <section aria-labelledby="related-heading">
             <h2 data-reveal id="related-heading" className="mb-7 font-serif text-[clamp(2rem,4vw,2.6rem)] leading-tight text-green">
-              Keep sorting
+              Related finds you may like
             </h2>
             <Masonry
               maxColumns={3}
@@ -180,6 +330,15 @@ export function ArticlePage({ post }: { post: Post }) {
             />
           </section>
         </Container>
+      )}
+      {firstPick && (
+        <StickyBuyBar
+          name={firstPick.name}
+          href={firstPick.href}
+          pageUrl={url}
+          imageUrl={imageUrl}
+          title={post.title}
+        />
       )}
     </>
   );

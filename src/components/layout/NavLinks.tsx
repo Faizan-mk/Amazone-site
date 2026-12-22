@@ -24,7 +24,7 @@ export function NavLinks() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={`rounded-full px-3.5 py-2.5 text-sm font-bold transition-colors duration-200 md:px-4 md:text-[15px] ${
-              active ? "bg-cream text-green" : "text-cream hover:bg-white/10"
+              active ? "bg-cream text-green md:bg-green md:text-white" : "text-cream hover:bg-white/10 md:text-ink md:hover:bg-green-soft"
             }`}
           >
             {item.label}
