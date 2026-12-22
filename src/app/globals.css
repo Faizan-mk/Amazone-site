@@ -35,8 +35,39 @@
     max-width: 100%;
   }
   img,
-  video {
+  video,
+  iframe,
+  svg {
     max-width: 100%;
+  }
+  img,
+  video {
+    height: auto;
+  }
+  table {
+    max-width: 100%;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  li,
+  a,
+  span {
+    overflow-wrap: break-word;
+  }
+  section,
+  header,
+  footer,
+  main,
+  article,
+  div {
+    min-width: 0;
   }
   .grid > * {
     min-width: 0;
@@ -230,4 +261,20 @@ html.dark .bg-gold-2.text-green {
 }
 .split-word {
   will-change: transform;
+}
+
+/* ---------- Small-screen responsiveness (all screens) ---------- */
+@media (max-width: 480px) {
+  .article-body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .article-body blockquote {
+    padding: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .collage {
+    height: 320px;
+  }
 }

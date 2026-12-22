@@ -23,15 +23,15 @@ export function Header() {
         ✨ A new Amazon find every single day — today&apos;s pick is live 👇
       </div>
       <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
-        <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5 lg:flex-nowrap lg:gap-x-5">
-          <div className="order-1 pl-2 sm:pl-4">
-            <Logo tone="dark" />
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-1.5 gap-y-2.5 px-2.5 py-3 min-[400px]:gap-x-2.5 sm:gap-x-4 sm:px-5 sm:py-3.5 lg:flex-nowrap lg:gap-x-5">
+          <div className="order-1 shrink-0 pl-1 sm:pl-4">
+            <Logo tone="dark" compact />
           </div>
-          <div className="order-3 flex w-full justify-center lg:absolute lg:top-1/2 lg:left-1/2 lg:w-auto lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <div className="order-2 flex min-w-0 flex-1 justify-center lg:absolute lg:top-1/2 lg:left-1/2 lg:w-auto lg:flex-none lg:-translate-x-1/2 lg:-translate-y-1/2">
             <NavLinks />
           </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
-          <div className="order-2 ml-auto flex shrink-0 items-center gap-3 lg:order-4 lg:ml-0">
+          <div className="order-3 flex shrink-0 items-center gap-3 lg:order-4">
             <ThemeToggle />
             <Link
               href="/articles"

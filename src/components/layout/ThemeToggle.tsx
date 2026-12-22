@@ -27,7 +27,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-gold text-[22px] transition duration-200 hover:rotate-12 hover:scale-105"
+      className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-gold text-[15px] transition duration-200 hover:rotate-12 hover:scale-105 min-[400px]:size-9 min-[400px]:text-[17px] sm:size-12 sm:text-[22px]"
     >
       <span aria-hidden="true">{dark ? "☀️" : "🌙"}</span>
     </button>
