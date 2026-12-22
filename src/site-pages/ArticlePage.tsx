@@ -166,6 +166,22 @@ export function ArticlePage({ post }: { post: Post }) {
               style={{ objectPosition: getImagePosition(post.image) }}
             />
           </div>
+          {firstPick && (
+            <div className="mx-auto mt-4 w-full">
+              <a
+                href={firstPick.href}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                aria-label={`Check price on Amazon: ${firstPick.name}`}
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-green px-6 text-lg font-extrabold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-green-2"
+              >
+                Check price on Amazon →
+              </a>
+              <p className="mt-2 text-center text-xs text-muted">
+                Paid link. {siteConfig.amazonDisclosure} Prices and availability can change.
+              </p>
+            </div>
+          )}
         </Container>
 
         <Container narrow>

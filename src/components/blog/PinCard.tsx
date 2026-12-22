@@ -15,7 +15,7 @@ const ASPECT_RATIOS = [4 / 3, 1, 3 / 2, 5 / 4];
 /** Estimated card height relative to its width, used by the masonry layout. */
 export function pinCardWeight(index: number, showExcerpt = index % 2 === 0): number {
   // Cards now show the full portrait picture (9:16 frame), so estimate that height.
-  return 16 / 9 + 0.42 + (showExcerpt ? 0.3 : 0);
+  return 16 / 9 + 0.72 + (showExcerpt ? 0.3 : 0);
 }
 
 type Props = {
@@ -68,6 +68,22 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
         </Link>
       </Heading>
       {showExcerpt && <p className="mx-4 mb-3 text-[15px] leading-normal text-muted">{post.excerpt}</p>}
+      {post.amazonHref && (
+        <div className="relative z-10 mx-4 mb-3">
+          <a
+            href={post.amazonHref}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            aria-label={`Check price on Amazon: ${post.title}`}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-green px-5 font-extrabold text-white transition-colors hover:bg-green-2"
+          >
+            Check price on Amazon <ArrowRight size={16} />
+          </a>
+          <p className="mt-1.5 text-center text-[11px] leading-tight text-muted">
+            Paid link. As an Amazon Associate I earn from qualifying purchases.
+          </p>
+        </div>
+      )}
       <div className="mx-4 flex items-center justify-between text-[13px] font-bold text-muted">
         <span>{post.readingMinutes} min read</span>
         <span className="flex items-center gap-2">

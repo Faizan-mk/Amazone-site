@@ -25,6 +25,8 @@ export type PostMeta = {
   faqs: Faq[];
   /** Optional: slugs to show first under "Keep sorting" instead of the automatic picks. */
   related?: string[];
+  /** First Amazon affiliate link from the article's ProductPick, for card buttons. */
+  amazonHref?: string;
 };
 
 export type Post = PostMeta & { body: string };
@@ -80,6 +82,8 @@ export function getAllPostMeta(): PostMeta[] {
   return getAllPosts().map((post) => {
     const meta: PostMeta & { body?: string } = { ...post };
     delete meta.body;
+    const pick = post.body.match(/<ProductPick[\s\S]*?href="([^"]+)"/);
+    if (pick) meta.amazonHref = pick[1];
     return meta;
   });
 }
