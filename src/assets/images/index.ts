@@ -50,6 +50,9 @@ import karaokeMachineParty from "../../../public/images/03-karaoke-machine-party
 import miniProjectorMovieNight from "../../../public/images/04-mini-projector-movie-night.jpg";
 import chocolateFountainParty from "../../../public/images/05-chocolate-fountain-party.jpg";
 import cocktailShakerKitHosting from "../../../public/images/06-cocktail-shaker-kit-hosting.jpg";
+import bambooCuttingBoards from "../../../public/images/bamboo-cutting-boards.webp";
+import vegetableChopper from "../../../public/images/vegetable-chopper.webp";
+import insulatedWaterBottle from "../../../public/images/insulated-water-bottle.webp";
 
 export const images = {
   "apartment-kitchen": apartmentKitchen,
@@ -89,6 +92,9 @@ export const images = {
   "mini-projector-movie-night": miniProjectorMovieNight,
   "chocolate-fountain-party": chocolateFountainParty,
   "cocktail-shaker-kit-hosting": cocktailShakerKitHosting,
+  "bamboo-cutting-boards": bambooCuttingBoards,
+  "vegetable-chopper": vegetableChopper,
+  "insulated-water-bottle": insulatedWaterBottle,
 } satisfies Record<string, StaticImageData>;
 
 export type ImageKey = keyof typeof images;
@@ -131,6 +137,9 @@ const imagePositions: Partial<Record<ImageKey, string>> = {
   "mini-projector-movie-night": "50% 88%",
   "chocolate-fountain-party": "50% 17%",
   "cocktail-shaker-kit-hosting": "50% 57%",
+  "bamboo-cutting-boards": "50% 32%",
+  "vegetable-chopper": "50% 48%",
+  "insulated-water-bottle": "50% 36%",
 };
 
 export function getImagePosition(key: string): string {
