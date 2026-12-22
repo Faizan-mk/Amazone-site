@@ -27,7 +27,7 @@ const sans = Nunito({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Small Kitchen & Home Organization Ideas`,
+    default: `${siteConfig.name} — Daily Amazon Finds, Gifts & Everyday Products`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
