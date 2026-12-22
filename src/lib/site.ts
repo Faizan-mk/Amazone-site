@@ -2,15 +2,16 @@
 export const siteConfig = {
   name: "NestSorted",
   url: "https://nestsorted.faizan.click",
-  tagline: "Simple kitchen and home organization ideas for small spaces.",
+  tagline: "Daily Amazon finds, gifts and everyday products worth buying.",
   /** Kept under ~155 characters so search results show it in full. */
   description:
-    "Practical kitchen and home organization ideas for small spaces, with measuring tips for pantries, drawers, under-sink cabinets, bathrooms and rentals.",
+    "Daily Amazon finds worth buying: home and kitchen, beauty and fashion, party, gifts, gadgets and cozy picks, with honest pros, cons and measuring tips.",
   /** Square logo for search engines (Organization schema). Generated from src/app/icon.svg. */
   logo: { path: "/logo.png", width: 512, height: 512 },
   language: "en-US",
   pinterestUrl: "https://www.pinterest.com/nestsortedhome/",
   pinterestHandle: "@nestsortedhome",
+  instagramUrl: "https://www.instagram.com/nestsortedfinds/",
   locale: "en_US",
   /** Required Amazon Associates sentence. Shown in the footer of every page and on the Disclosure page. */
   amazonDisclosure: "As an Amazon Associate I earn from qualifying purchases.",
