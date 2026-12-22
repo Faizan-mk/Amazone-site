@@ -14,13 +14,13 @@ export function Footer() {
   return (
     <footer className="mt-16 bg-[#1c2b22] pb-28 text-[#f4efe2] md:pb-0">
       <Container>
-        <div data-reveal className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div data-reveal className="grid gap-10 py-14 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logo tone="light" />
-            <p className="mt-4 max-w-sm text-[#cfddcf]">
+            <div className="flex justify-center sm:justify-start"><Logo tone="light" /></div>
+            <p className="mx-auto mt-4 max-w-sm text-[#cfddcf] sm:mx-0">
               Things you didn&apos;t know you needed — a new Amazon find every single day.
             </p>
-            <div className="mt-5 flex gap-3">
+            <div className="mt-5 flex justify-center gap-3 sm:justify-start">
               <a
                 href={siteConfig.pinterestUrl}
                 target="_blank"
@@ -79,7 +79,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-white/20 py-6 text-sm text-[#cfddcf]">
+        <div className="border-t border-white/20 py-6 text-center text-sm text-[#cfddcf] sm:text-left">
           <p>
             © {year} {siteConfig.name}. All rights reserved. Photos: StockSnap, rawpixel &amp; Wikimedia Commons
             (pantry jars by Shixart1985, CC BY 4.0).

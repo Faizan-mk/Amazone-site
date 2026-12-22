@@ -20,10 +20,10 @@ const INSTAGRAM_URL = "https://www.instagram.com/nestsortedfinds/";
 
 function SectionHead({ label, title, sub }: { label: string; title: string; sub: string }) {
   return (
-    <div data-reveal className="mb-7">
+    <div data-reveal className="mb-7 text-center lg:text-left">
       <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">{label}</p>
       <h2 className="mt-2 font-serif text-[clamp(2.1rem,4vw,2.9rem)] leading-[1.05] text-green">{title}</h2>
-      <p className="mt-2 max-w-xl text-muted">{sub}</p>
+      <p className="mx-auto mt-2 max-w-xl text-muted lg:mx-0">{sub}</p>
     </div>
   );
 }

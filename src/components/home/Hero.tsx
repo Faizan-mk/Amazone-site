@@ -12,7 +12,7 @@ const popular = [
 /** Design 1 hero: daily Amazon finds, search, popular searches, stats. */
 export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIndex: SearchItem[] }) {
   return (
-    <div className="grid grid-cols-1 items-center gap-12 pt-12 pb-12 *:min-w-0 lg:grid-cols-[1.05fr_.95fr] lg:pt-16">
+    <div className="grid grid-cols-1 items-center gap-12 pt-12 pb-12 text-center *:min-w-0 lg:grid-cols-[1.05fr_.95fr] lg:pt-16 lg:text-left">
       <div>
         <span
           data-intro
@@ -23,12 +23,12 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
         <h1 className="mt-5 mb-5 font-serif text-[clamp(2.75rem,6vw,4.4rem)] leading-[1.04] tracking-tight text-green">
           Things you didn&apos;t know you <i className="text-gold-text">needed</i>, found for you every day.
         </h1>
-        <p data-intro className="mb-7 max-w-[34rem] text-[19px] leading-relaxed text-muted">
+        <p data-intro className="mx-auto mb-7 max-w-[34rem] text-[19px] leading-relaxed text-muted lg:mx-0">
           Trending products people are actually buying — home, kitchen, beauty, fashion, party, gadgets and gifts.
           One honest pick at a time, no endless scrolling.
         </p>
 
-        <div data-intro className="mb-7 flex flex-wrap gap-3">
+        <div data-intro className="mb-7 flex flex-wrap justify-center gap-3 lg:justify-start">
           <Link
             href="/articles"
             className="inline-flex min-h-12 items-center rounded-full bg-green px-7 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-green-2"
@@ -43,11 +43,11 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
           </Link>
         </div>
 
-        <div data-intro>
+        <div data-intro className="flex justify-center lg:justify-start">
           <SearchBox posts={searchIndex} variant="hero" placeholder="Search “milk frother”, “party dress”…" />
         </div>
 
-        <div data-intro className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold text-muted">
+        <div data-intro className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-muted lg:justify-start">
           <span>Popular searches:</span>
           {popular.map((p) => (
             <Link
@@ -60,7 +60,7 @@ export function Hero({ guideCount, searchIndex }: { guideCount: number; searchIn
           ))}
         </div>
 
-        <dl data-intro className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
+        <dl data-intro className="mt-9 flex flex-wrap justify-center gap-x-10 gap-y-4 lg:justify-start">
           <div>
             <dt className="sr-only">Product picks</dt>
             <dd className="font-serif text-3xl text-green">{guideCount}+</dd>

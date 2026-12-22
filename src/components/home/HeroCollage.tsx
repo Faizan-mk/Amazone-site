@@ -13,7 +13,7 @@ const tiles = [
  */
 export function HeroCollage({ guideCount }: { guideCount: number }) {
   return (
-    <div className="relative mx-auto w-full max-w-[560px]" aria-hidden="true">
+    <div className="relative mx-auto w-full max-w-[560px] pb-14" aria-hidden="true">
       <div className="grid grid-cols-3 gap-3.5">
         {tiles.map((t) => (
           <div
@@ -30,7 +30,7 @@ export function HeroCollage({ guideCount }: { guideCount: number }) {
               sizes="(max-width: 720px) 30vw, 180px"
               className="object-cover"
             />
-            <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[#faf6ee] px-3 py-1 text-xs font-extrabold text-[#14532d]">
+            <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[#faf6ee] px-3 py-1 text-xs font-extrabold whitespace-nowrap text-[#14532d]">
               {t.label}
             </span>
           </div>
@@ -38,7 +38,7 @@ export function HeroCollage({ guideCount }: { guideCount: number }) {
       </div>
       <div
         data-float
-        className="absolute -bottom-4 left-1/2 z-10 grid size-24 -translate-x-1/2 -rotate-6 place-items-center rounded-full bg-gold p-2.5 text-center text-[13px] leading-tight font-extrabold text-green shadow-soft"
+        className="absolute bottom-0 left-1/2 z-10 grid size-24 -translate-x-1/2 -rotate-6 place-items-center rounded-full bg-gold p-2.5 text-center text-[13px] leading-tight font-extrabold text-[#14532d] shadow-soft"
       >
         <span>
           <b className="block font-serif text-[30px] leading-none font-normal">{guideCount}+</b>

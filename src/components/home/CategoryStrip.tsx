@@ -5,7 +5,7 @@ import { categories, categorySlugs } from "@/lib/categories";
 /** Horizontally scrollable row of categories with icons. */
 export function CategoryStrip() {
   return (
-    <nav data-reveal-batch aria-label="Browse by space" className="flex snap-x flex-wrap gap-2.5 px-0.5 pt-2 pb-6">
+    <nav data-reveal-batch aria-label="Browse by space" className="flex snap-x flex-wrap justify-center gap-2.5 px-0.5 pt-2 pb-6 lg:justify-start">
       {categorySlugs.map((slug) => {
         const Icon = categoryIcons[slug];
         const tint = categories[slug].tint === "gold" ? "bg-gold-soft" : "bg-green-soft";

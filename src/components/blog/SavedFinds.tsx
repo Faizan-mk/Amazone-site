@@ -69,8 +69,8 @@ function FindRow({ title, finds }: { title: string; finds: SavedFind[] }) {
   if (finds.length === 0) return null;
   return (
     <div className="mt-8">
-      <h3 className="mb-4 font-serif text-2xl text-green">{title}</h3>
-      <div className="flex snap-x gap-4 overflow-x-auto pb-2">
+      <h3 className="mb-4 text-center font-serif text-2xl text-green lg:text-left">{title}</h3>
+      <div className="mx-auto flex w-fit max-w-full snap-x gap-4 overflow-x-auto pb-2 lg:mx-0">
         {finds.map((f) => (
           <Link key={f.slug} href={`/articles/${f.slug}`} className="group w-40 shrink-0 snap-start">
             <span className="relative block aspect-[9/16] overflow-hidden rounded-[20px] bg-sand">
@@ -100,8 +100,8 @@ export function SavedAndRecent() {
 
   return (
     <section aria-label="Your finds" className="py-6">
-      <p className="text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase">Just for you</p>
-      <h2 className="mt-2 font-serif text-[clamp(2.1rem,4vw,2.9rem)] leading-[1.05] text-green">Your finds</h2>
+      <p className="text-center text-[13px] font-extrabold tracking-[0.18em] text-gold-text uppercase lg:text-left">Just for you</p>
+      <h2 className="mt-2 text-center font-serif text-[clamp(2.1rem,4vw,2.9rem)] leading-[1.05] text-green lg:text-left">Your finds</h2>
       <FindRow title="❤️ Saved finds" finds={saved} />
       <FindRow title="👀 Recently viewed" finds={recent} />
     </section>
