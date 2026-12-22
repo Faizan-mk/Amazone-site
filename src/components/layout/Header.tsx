@@ -16,15 +16,20 @@ export function Header() {
     categoryLabel: categories[p.category].label,
     imageSrc: getImage(p.image).src,
   }));
+
   return (
     <>
       <div className="bg-green px-4 py-2.5 text-center text-sm font-extrabold text-white">
         ✨ A new Amazon find every single day — today&apos;s pick is live 👇
       </div>
       <header className="sticky top-0 z-40 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5 lg:flex-nowrap lg:gap-x-5">
-          <Logo tone="dark" />
-          <NavLinks />
+        <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:px-5 lg:flex-nowrap lg:gap-x-5">
+          <div className="pl-2 sm:pl-4">
+            <Logo tone="dark" />
+          </div>
+          <div className="lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+            <NavLinks />
+          </div>
           <SearchBox posts={searchIndex} variant="nav" placeholder="Search finds…" />
           <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
             <ThemeToggle />

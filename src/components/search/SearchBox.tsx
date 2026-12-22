@@ -15,9 +15,9 @@ export type SearchItem = {
 };
 
 /**
- * Live search with suggestions: typing any word shows matching posts
- * straight away (navbar + hero). Enter / "See all results" goes to the
- * Articles page filtered by the same words.
+ * Live search with suggestions: typing any letter/word shows matching
+ * posts with pictures straight away (navbar + hero, mobile + PC).
+ * Enter / "See all results" goes to Articles filtered by the same words.
  */
 export function SearchBox({
   posts,
@@ -58,6 +58,12 @@ export function SearchBox({
 
   const showList = open && query.trim().length > 0;
 
+  function update(value: string) {
+    setQuery(value);
+    setOpen(true);
+    setActive(-1);
+  }
+
   function goToResults() {
     const q = query.trim();
     setOpen(false);
@@ -88,8 +94,8 @@ export function SearchBox({
     <div
       className={
         isHero
-          ? "relative w-full max-w-[34rem]"
-          : "relative order-3 w-full min-w-0 lg:order-none lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
+          ? "relative z-50 w-full max-w-[34rem]"
+          : "relative z-50 order-3 w-full min-w-0 lg:order-none lg:ml-auto lg:w-auto lg:max-w-56 lg:flex-1"
       }
     >
       <form
@@ -111,7 +117,9 @@ export function SearchBox({
         <input
           id={inputId}
           name="q"
-          type="search"
+          type="text"
+          inputMode="search"
+          enterKeyHint="search"
           value={query}
           placeholder={placeholder}
           autoComplete="off"
@@ -119,17 +127,15 @@ export function SearchBox({
           aria-expanded={showList}
           aria-controls={listId}
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setOpen(true);
-            setActive(-1);
-          }}
+          onChange={(e) => update(e.target.value)}
+          onInput={(e) => update(e.currentTarget.value)}
+          onClick={() => setOpen(true)}
           onFocus={() => {
             if (blurTimer.current) clearTimeout(blurTimer.current);
             setOpen(true);
           }}
           onBlur={() => {
-            blurTimer.current = setTimeout(() => setOpen(false), 150);
+            blurTimer.current = setTimeout(() => setOpen(false), 200);
           }}
           onKeyDown={onKeyDown}
           className={
@@ -150,7 +156,8 @@ export function SearchBox({
 
       {showList && (
         <div
-          className={`absolute top-[calc(100%+8px)] z-50 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_50px_-20px_rgb(0_0_0/0.35)] ${
+          onMouseDown={(e) => e.preventDefault()}
+          className={`absolute top-[calc(100%+8px)] z-[100] overflow-hidden rounded-3xl border border-line bg-white text-left shadow-[0_24px_50px_-20px_rgb(0_0_0/0.35)] ${
             isHero ? "inset-x-0" : "right-0 w-[min(22rem,calc(100vw-2rem))]"
           }`}
         >
@@ -168,7 +175,7 @@ export function SearchBox({
                       }`}
                     >
                       <span className="relative block h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-sand">
-                        <Image src={p.imageSrc} alt="" fill sizes="40px" className="object-cover" />
+                        <Image src={p.imageSrc} alt="" fill sizes="40px" className="object-cover" unoptimized />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate font-extrabold text-ink">{p.title}</span>
@@ -180,7 +187,6 @@ export function SearchBox({
               </ul>
               <button
                 type="button"
-                onMouseDown={(e) => e.preventDefault()}
                 onClick={goToResults}
                 className="block w-full cursor-pointer border-t border-line bg-green-soft px-4 py-3 text-left font-extrabold text-green transition-colors hover:bg-sage"
               >
