@@ -464,30 +464,28 @@ html.dark .ns-splash {
   text-transform: uppercase;
   color: rgb(250 246 238 / 0.75);
 }
-/* Bottom progress line: fills 0% -> 100% across the full width (like bitzsol.com). */
+/* Bottom progress line: fills 0 -> 100 across the full width, and the
+   percentage number moves with the leading edge of the fill. */
 .ns-splash-progress {
   position: absolute;
   left: 50%;
   bottom: clamp(1.75rem, 6vh, 3.5rem);
   transform: translateX(-50%);
   width: min(44rem, calc(100vw - 3rem));
-}
-.ns-splash-progress-labels {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: rgb(250 246 238 / 0.55);
+  padding-top: 2.4rem;
 }
 .ns-splash-pct {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-  letter-spacing: 0;
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  line-height: 1;
   color: #e9c877;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: ns-splash-pct-move 1.7s linear both;
 }
 .ns-splash-bar {
   display: block;
@@ -519,6 +517,10 @@ html.dark .ns-splash {
   from { width: 0; }
   to { width: 100%; }
 }
+@keyframes ns-splash-pct-move {
+  from { left: 0; }
+  to { left: 100%; }
+}
 @keyframes ns-splash-out {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
@@ -526,4 +528,5 @@ html.dark .ns-splash {
   .ns-splash { animation-duration: 0.01s; animation-delay: 0.1s; }
   .ns-splash-inner, .ns-splash-mark { animation: none; }
   .ns-splash-fill { animation: none; width: 100%; }
+  .ns-splash-pct { animation: none; left: 100%; }
 }
