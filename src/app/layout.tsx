@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Nunito } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { LogoMark } from "@/components/icons/Icons";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteGraph } from "@/lib/schema";
@@ -80,6 +81,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="flex min-h-full flex-col">
+        {/* Splash screen: shows on every page load/reload, then fades out by itself.
+            Pure CSS animation, content stays in the DOM underneath (no SEO harm),
+            aria-hidden + pointer-events off once faded. */}
+        <div className="ns-splash" aria-hidden="true">
+          <div className="ns-splash-inner">
+            <span className="ns-splash-mark">
+              <LogoMark size={44} />
+            </span>
+            <span className="ns-splash-name">
+              Nest<i>Sorted</i>
+            </span>
+            <span className="ns-splash-tag">Daily Amazon Finds, Gifts &amp; Everyday Products</span>
+            <span className="ns-splash-bar" />
+          </div>
+        </div>
         <JsonLd data={siteGraph()} />
         <MotionProvider />
         <a
