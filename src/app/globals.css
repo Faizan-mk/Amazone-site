@@ -501,6 +501,23 @@ html.dark .ns-splash {
   min-width: 2.2ch;
   text-align: right;
 }
+@property --ns-num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.ns-splash-pct {
+  --ns-num: 0;
+  animation: ns-splash-count 1.7s linear both;
+}
+.ns-splash-pct::after {
+  counter-reset: ns-num var(--ns-num);
+  content: counter(ns-num);
+}
+@keyframes ns-splash-count {
+  from { --ns-num: 0; }
+  to { --ns-num: 100; }
+}
 .ns-splash-bar {
   display: block;
   width: 100%;
@@ -538,4 +555,5 @@ html.dark .ns-splash {
   .ns-splash { animation-duration: 0.01s; animation-delay: 0.1s; }
   .ns-splash-inner, .ns-splash-mark { animation: none; }
   .ns-splash-fill { animation: none; width: 100%; }
+  .ns-splash-pct { animation: none; --ns-num: 100; }
 }

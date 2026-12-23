@@ -74,7 +74,7 @@ const googleTagScript = `
 // Splash progress (like bitzsol.com): LOADING on the left, the number on
 // the right counts 0 -> 100 in sync with the gradient line filling below.
 // Runs right after the splash markup; CSS animation is the no-JS fallback.
-const splashProgressScript = `(function(){try{var fill=document.getElementById('ns-splash-fill');var pct=document.getElementById('ns-splash-pct');if(!fill||!pct)return;fill.style.animation='none';if(matchMedia('(prefers-reduced-motion: reduce)').matches){fill.style.width='100%';pct.textContent='100';return}var start=null;var duration=1700;function step(t){if(start===null)start=t;var p=Math.min(1,(t-start)/duration);var n=Math.round(p*100);fill.style.width=n+'%';pct.textContent=String(n);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}catch(e){}})();`;
+const splashProgressScript = `(function(){function run(){try{var fill=document.getElementById('ns-splash-fill');var pct=document.getElementById('ns-splash-pct');if(!fill||!pct)return;var cssCounter=false;try{cssCounter=!!(window.CSS&&CSS.registerProperty)}catch(e){}fill.style.animation='none';if(matchMedia('(prefers-reduced-motion: reduce)').matches){fill.style.width='100%';if(!cssCounter)pct.textContent='100';return}var start=Date.now();var duration=1700;function tick(){var p=Math.min(1,(Date.now()-start)/duration);var n=Math.round(p*100);fill.style.width=n+'%';pct.style.setProperty('--ns-num',String(n));if(!cssCounter)pct.textContent=String(n);if(p>=1)clearInterval(timer)}var timer=setInterval(tick,16);tick()}catch(e){}}run();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run)})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -102,12 +102,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="ns-splash-progress">
             <div className="ns-splash-progress-row">
               <span className="ns-splash-loading">LOADING</span>
-              <span id="ns-splash-pct" className="ns-splash-pct">
-                0
-              </span>
+              <span id="ns-splash-pct" className="ns-splash-pct" suppressHydrationWarning />
             </div>
             <span className="ns-splash-bar">
-              <span id="ns-splash-fill" className="ns-splash-fill" />
+              <span id="ns-splash-fill" className="ns-splash-fill" suppressHydrationWarning />
             </span>
           </div>
         </div>
