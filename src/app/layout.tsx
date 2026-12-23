@@ -48,6 +48,7 @@ export const metadata: Metadata = {
   // This outputs: <meta name="p:domain_verify" content="YOUR_CODE_HERE" /> in <head>.
   //
   other: { "p:domain_verify": "fcc6e4fe19db09a2cfadb407748d2f91" },
+  verification: { google: "VU0WxJgOCrRhf1h7kCUa5zsiJ-zTH-W3-GxFUrPE3Bo" },
   // ───────────────────────────────────────────────────────────────────────────
 };
 
