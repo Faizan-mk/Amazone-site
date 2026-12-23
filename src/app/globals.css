@@ -532,7 +532,7 @@ html.dark .ns-splash {
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #7c3aed 0%, #65a30d 50%, #7c3aed 100%);
+  background: linear-gradient(90deg, #1d6b3c 0%, #c9a227 55%, #e9c877 100%);
   box-shadow: 0 0 14px rgb(124 58 237 / 0.55);
   animation: ns-splash-bar 1.7s linear both;
 }
