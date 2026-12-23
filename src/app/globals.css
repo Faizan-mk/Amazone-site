@@ -425,7 +425,7 @@ html.dark .bg-gold-2.text-green {
   display: grid;
   place-items: center;
   background: radial-gradient(120% 120% at 50% 35%, #1d6b3c 0%, #14532d 55%, #0d3a1f 100%);
-  animation: ns-splash-out 0.55s ease 1.45s forwards;
+  animation: ns-splash-out 0.55s ease 1.9s forwards;
 }
 html.dark .ns-splash {
   background: radial-gradient(120% 120% at 50% 35%, #16201b 0%, #0c1210 60%, #070b09 100%);
@@ -464,22 +464,48 @@ html.dark .ns-splash {
   text-transform: uppercase;
   color: rgb(250 246 238 / 0.75);
 }
+/* Bottom progress line: fills 0% -> 100% across the full width (like bitzsol.com). */
+.ns-splash-progress {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 6vh, 3.5rem);
+  transform: translateX(-50%);
+  width: min(44rem, calc(100vw - 3rem));
+}
+.ns-splash-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgb(250 246 238 / 0.55);
+}
+.ns-splash-pct {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  letter-spacing: 0;
+  color: #e9c877;
+  font-variant-numeric: tabular-nums;
+}
 .ns-splash-bar {
-  width: min(11rem, 55vw);
-  height: 3px;
+  display: block;
+  width: 100%;
+  height: 4px;
   border-radius: 999px;
   background: rgb(250 246 238 / 0.2);
   overflow: hidden;
   position: relative;
 }
-.ns-splash-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.ns-splash-fill {
+  display: block;
+  height: 100%;
+  width: 0;
   border-radius: inherit;
   background: linear-gradient(90deg, #c9a227, #e9c877);
-  transform-origin: left;
-  animation: ns-splash-bar 1.35s var(--ease-soft) both;
+  box-shadow: 0 0 14px rgb(233 200 119 / 0.75);
+  animation: ns-splash-bar 1.7s linear both;
 }
 @keyframes ns-splash-in {
   from { opacity: 0; transform: translateY(18px); }
@@ -490,13 +516,14 @@ html.dark .ns-splash {
   to { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 @keyframes ns-splash-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { width: 0; }
+  to { width: 100%; }
 }
 @keyframes ns-splash-out {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ns-splash { animation-duration: 0.01s; animation-delay: 0.1s; }
-  .ns-splash-inner, .ns-splash-mark, .ns-splash-bar::after { animation: none; }
+  .ns-splash-inner, .ns-splash-mark { animation: none; }
+  .ns-splash-fill { animation: none; width: 100%; }
 }

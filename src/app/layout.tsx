@@ -71,6 +71,10 @@ const googleTagScript = `
   gtag('js', new Date());
 `;
 
+// Splash progress: counts 0 -> 100 while the bottom line fills (like bitzsol.com).
+// Runs right after the splash markup; CSS animation is the no-JS fallback.
+const splashProgressScript = `(function(){try{var fill=document.getElementById('ns-splash-fill');var pct=document.getElementById('ns-splash-pct');if(!fill||!pct)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){fill.style.width='100%';pct.textContent='100%';return}var start=null;var duration=1700;function step(t){if(start===null)start=t;var p=Math.min(1,(t-start)/duration);var n=Math.round(p*100);fill.style.width=n+'%';pct.textContent=n+'%';if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} h-full`} suppressHydrationWarning>
@@ -93,9 +97,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Nest<i>Sorted</i>
             </span>
             <span className="ns-splash-tag">Daily Amazon Finds, Gifts &amp; Everyday Products</span>
-            <span className="ns-splash-bar" />
+          </div>
+          <div className="ns-splash-progress">
+            <div className="ns-splash-progress-labels">
+              <span>0%</span>
+              <span id="ns-splash-pct" className="ns-splash-pct">
+                0%
+              </span>
+              <span>100%</span>
+            </div>
+            <span className="ns-splash-bar">
+              <span id="ns-splash-fill" className="ns-splash-fill" />
+            </span>
           </div>
         </div>
+        <script dangerouslySetInnerHTML={{ __html: splashProgressScript }} />
         <JsonLd data={siteGraph()} />
         <MotionProvider />
         <a
