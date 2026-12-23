@@ -182,7 +182,7 @@ export function SearchBox({
                       }`}
                     >
                       <span className="relative block h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-sand">
-                        <Image src={p.imageSrc} alt="" fill sizes="40px" className="object-cover" unoptimized />
+                        <Image src={p.imageSrc} alt={p.title} fill sizes="40px" className="object-cover" unoptimized />
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate font-extrabold text-ink">{p.title}</span>

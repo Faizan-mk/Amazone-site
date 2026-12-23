@@ -189,7 +189,7 @@ export function HomePage() {
               <span className="relative block aspect-[9/16]">
                 <Image
                   src={getImage(s.image)}
-                  alt=""
+                  alt={`${s.label} — seasonal Amazon finds guide`}
                   fill
                   placeholder="blur"
                   sizes="(max-width: 1024px) 45vw, 280px"
@@ -225,7 +225,7 @@ export function HomePage() {
               <span className={`relative block ${i === 0 ? "aspect-[9/16] lg:aspect-auto lg:h-full" : "aspect-[9/16]"}`}>
                 <Image
                   src={getImage(post.image)}
-                  alt=""
+                  alt={`${categories[slug].label} Amazon finds — ${post.title}`}
                   fill
                   placeholder="blur"
                   sizes="(max-width: 1024px) 45vw, 300px"

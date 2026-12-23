@@ -75,7 +75,7 @@ function FindRow({ title, finds }: { title: string; finds: SavedFind[] }) {
         {finds.map((f) => (
           <Link key={f.slug} href={`/articles/${f.slug}`} className="ns-tile group block w-40 shrink-0 snap-start rounded-[20px]">
             <span className="relative block aspect-[9/16] overflow-hidden rounded-[20px] bg-sand">
-              <Image src={f.imageSrc} alt="" fill sizes="160px" className="object-cover" />
+              <Image src={f.imageSrc} alt={f.title} fill sizes="160px" className="object-cover" />
             </span>
             <span className="mt-2 line-clamp-2 block text-sm leading-snug font-extrabold text-ink group-hover:underline">
               {f.title}

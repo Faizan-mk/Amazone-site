@@ -63,7 +63,7 @@ export function PhotoTile({ tile }: { tile: Tile }) {
   const tileImg = images[tile.image];
   const portrait = tileImg.height > tileImg.width;
   const cls =
-    "group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-sand transition duration-300 ease-soft hover:-translate-y-1 hover:shadow-soft active:scale-[0.99]";
+    "group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-sand transition duration-300 ease-soft hover:-translate-y-2 hover:shadow-[0_24px_48px_rgb(0_0_0/0.25)] hover:ring-2 hover:ring-green/30 active:scale-[0.98]";
 
   const inner = (
     <>
@@ -74,7 +74,7 @@ export function PhotoTile({ tile }: { tile: Tile }) {
           fill
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
-          className={`object-cover transition-transform duration-700 ease-soft ${portrait ? "" : "group-hover:scale-105"}`}
+          className="object-cover transition duration-700 ease-soft group-hover:scale-[1.04] group-hover:brightness-105"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white">

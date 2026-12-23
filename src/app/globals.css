@@ -319,8 +319,15 @@ html.dark .bg-gold-2.text-green {
     transition: transform 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft);
   }
   .ns-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgb(20 83 45 / 0.22);
+  }
+  .ns-card img {
+    transition: transform 0.6s var(--ease-soft), filter 0.6s var(--ease-soft);
+  }
+  .ns-card:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.05) saturate(1.08);
   }
   .ns-card:active {
     transform: translateY(-2px) scale(0.99);
@@ -332,8 +339,15 @@ html.dark .bg-gold-2.text-green {
     transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft);
   }
   .ns-tile:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgb(20 83 45 / 0.25);
+  }
+  .ns-tile img {
+    transition: transform 0.6s var(--ease-soft), filter 0.6s var(--ease-soft);
+  }
+  .ns-tile:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.05) saturate(1.08);
   }
   .ns-tile:active {
     transform: translateY(-2px) scale(0.99);

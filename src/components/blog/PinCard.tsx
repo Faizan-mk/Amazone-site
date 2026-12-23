@@ -39,7 +39,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article className="group relative mb-5 break-inside-avoid overflow-hidden rounded-[20px] bg-white pb-4 shadow-[0_10px_28px_rgb(0_0_0/0.10)] transition duration-300 ease-soft hover:-translate-y-1.5 hover:shadow-soft active:scale-[0.99]">
+    <article className="group relative mb-5 break-inside-avoid overflow-hidden rounded-[20px] bg-white pb-4 shadow-[0_10px_28px_rgb(0_0_0/0.10)] transition duration-300 ease-soft hover:-translate-y-2 hover:shadow-[0_24px_48px_rgb(20_83_45/0.22)] hover:ring-2 hover:ring-green/30 focus-within:-translate-y-2 active:scale-[0.98]">
       <div className={`relative overflow-hidden bg-sand ${portrait ? "aspect-[9/16]" : ASPECTS[index % ASPECTS.length]}`}>
         <Image
           src={img}
@@ -49,7 +49,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
           fetchPriority={priority ? "high" : undefined}
           placeholder="blur"
           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
-          className={`object-cover transition-transform duration-700 ease-soft ${portrait ? "" : "group-hover:scale-105"}`}
+          className="object-cover transition duration-700 ease-soft group-hover:scale-[1.04] group-hover:brightness-105 group-hover:saturate-[1.08]"
           style={{ objectPosition: getImagePosition(post.image) }}
         />
         <CategoryTag category={post.category} className="absolute top-2.5 left-2.5" />
@@ -62,7 +62,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
         className="absolute top-5 right-5 z-10 opacity-100 md:-translate-y-1 md:opacity-0 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:group-hover:translate-y-0 md:group-hover:opacity-100"
       />
 
-      <Heading className="mx-4 mt-4 mb-1.5 text-[1.15rem] leading-snug font-extrabold">
+      <Heading className="mx-4 mt-4 mb-1.5 text-[1.15rem] leading-snug font-extrabold transition-colors group-hover:text-green">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-3xl">
           {post.title}
         </Link>
@@ -75,7 +75,7 @@ export function PinCard({ post, index = 0, showExcerpt = index % 2 === 0, headin
             target="_blank"
             rel="sponsored nofollow noopener"
             aria-label={`Check price on Amazon: ${post.title}`}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-green px-5 font-extrabold text-white transition-colors hover:bg-green-2"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-green px-5 font-extrabold text-white transition duration-300 group-hover:bg-green-2 group-hover:shadow-[0_10px_24px_rgb(20_83_45/0.35)] hover:-translate-y-0.5 active:scale-[0.98]"
           >
             Check price on Amazon <ArrowRight size={16} />
           </a>

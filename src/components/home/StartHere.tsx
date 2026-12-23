@@ -49,7 +49,7 @@ export function StartHere() {
             <span className="max-w-[85%] pt-14 font-serif text-[28px] leading-[1.1]">{c.title}</span>
             <span className="mt-auto font-extrabold">{c.cta} →</span>
             <span className="absolute top-5 right-5 size-[92px] overflow-hidden rounded-full border-4 border-white/70 shadow-lg" aria-hidden="true">
-              <Image src={c.img} alt="" fill sizes="92px" className="object-cover" />
+              <Image src={c.img} alt={c.title} fill sizes="92px" className="object-cover" />
             </span>
           </Link>
         ))}
