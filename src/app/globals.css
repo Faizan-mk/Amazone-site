@@ -501,23 +501,8 @@ html.dark .ns-splash {
   min-width: 2.2ch;
   text-align: right;
 }
-@property --ns-num {
-  syntax: "<integer>";
-  initial-value: 0;
-  inherits: false;
-}
-.ns-splash-pct {
-  --ns-num: 0;
-  animation: ns-splash-count 1.7s linear both;
-}
-.ns-splash-pct::after {
-  counter-reset: ns-num var(--ns-num);
-  content: counter(ns-num);
-}
-@keyframes ns-splash-count {
-  from { --ns-num: 0; }
-  to { --ns-num: 100; }
-}
+/* Counter number is plain text updated by the inline script in layout.tsx
+   (CSS @property counters stayed stuck at 0 on mobile Chrome). */
 .ns-splash-bar {
   display: block;
   width: 100%;
@@ -533,7 +518,7 @@ html.dark .ns-splash {
   width: 0;
   border-radius: inherit;
   background: linear-gradient(90deg, #1d6b3c 0%, #c9a227 55%, #e9c877 100%);
-  box-shadow: 0 0 14px rgb(124 58 237 / 0.55);
+  box-shadow: 0 0 14px rgb(201 162 39 / 0.55);
   animation: ns-splash-bar 1.7s linear both;
 }
 @keyframes ns-splash-in {
@@ -555,5 +540,4 @@ html.dark .ns-splash {
   .ns-splash { animation-duration: 0.01s; animation-delay: 0.1s; }
   .ns-splash-inner, .ns-splash-mark { animation: none; }
   .ns-splash-fill { animation: none; width: 100%; }
-  .ns-splash-pct { animation: none; --ns-num: 100; }
 }
