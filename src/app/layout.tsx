@@ -81,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} h-full`} suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="ZJRKS7WDjG7_ruwKmaC_rcq478R45NajCEw7jVl4kZI" />
         <script async src={googleTagSrc} />
         <script dangerouslySetInnerHTML={{ __html: googleTagScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
